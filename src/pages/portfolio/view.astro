@@ -1,0 +1,542 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Memorial Showcase &amp; Program Details | Portfolio"
+  description="Detailed memorial showcase, arrangements, live broadcast access, and photo gallery from Quills and Ink Hub."
+>
+  <Header />
+
+  <main>
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><span class="sep">/</span><a href="/portfolio">Portfolio</a></li>
+        <li><span class="sep">/</span><span id="view-breadcrumb" aria-current="page">Program Details</span></li>
+      </ol>
+    </nav>
+
+    <!-- Loading / Not Found State -->
+    <div id="view-loading" class="view-state container">
+      <p class="script" style="font-size: 2.5rem; color: var(--color-peach-deep);">Loading</p>
+      <h2>Loading memorial showcase...</h2>
+      <p>Fetching details, links, and gallery images.</p>
+    </div>
+
+    <div id="view-not-found" class="view-state container" style="display: none;">
+      <p class="script" style="font-size: 2.5rem; color: var(--color-peach-deep);">Notice</p>
+      <h2>Program not found</h2>
+      <p>This item may have been removed or moved. Explore our portfolio to view active memorials.</p>
+      <a href="/portfolio" class="btn btn--peach" style="margin-top: 1rem;">Return to Portfolio</a>
+    </div>
+
+    <!-- Dynamic Showcase Wrapper -->
+    <div id="view-content" style="display: none;">
+      <!-- Hero -->
+      <header class="case-hero">
+        <div class="case-hero__bg">
+          <img id="view-hero-img" src="" alt="" width="1400" height="900" fetchpriority="high" />
+          <div class="case-hero__overlay"></div>
+        </div>
+
+        <div class="case-hero__content container">
+          <p id="view-script" class="script case-hero__script">Memorial Retrospective</p>
+          <div class="hero-badges" id="view-badges"></div>
+          <h1 id="view-title" class="case-hero__title"></h1>
+          <p id="view-subtitle" class="case-hero__alias"></p>
+        </div>
+      </header>
+
+      <!-- Facts Strip -->
+      <section class="facts-strip">
+        <div class="container facts-strip__grid" id="view-facts"></div>
+      </section>
+
+      <!-- Live Stream & Social Media Banner (shown if livestream_url or social_url exists) -->
+      <section id="view-links-banner" class="livestream-banner container" style="display: none;">
+        <div class="livestream-card">
+          <div class="livestream-card__info">
+            <span id="view-links-pill" class="livestream-pill"></span>
+            <h2 id="view-links-heading"></h2>
+            <p id="view-links-copy"></p>
+          </div>
+          <div class="livestream-card__actions" id="view-links-actions"></div>
+        </div>
+      </section>
+
+      <!-- Narrative & Sidebar -->
+      <section class="case-narrative container">
+        <div class="narrative-grid">
+          <div class="narrative-main">
+            <div class="section-badge" id="view-narrative-badge">Program Overview</div>
+            <h2 id="view-narrative-heading">Coordinated with Dignity &amp; Care</h2>
+            <p class="lead" id="view-summary"></p>
+            <div id="view-details" class="view-details-body"></div>
+          </div>
+
+          <aside class="narrative-sidebar">
+            <div class="sidebar-card">
+              <h3>Program Information</h3>
+              <ul class="meta-list" id="view-sidebar-meta"></ul>
+              <div class="sidebar-cta" id="view-sidebar-cta">
+                <p>Need guidance or coordination for a family gathering?</p>
+                <a href="/book" class="btn btn--peach btn--full">Book Consultation</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Multi-Image Gallery -->
+      <section id="view-gallery-section" class="case-gallery" style="display: none;">
+        <div class="container">
+          <div class="case-gallery__header">
+            <p class="eyebrow">Visual Gallery</p>
+            <h2>Notices, Posters &amp; Archival Moments</h2>
+            <p class="gallery-sub">Click any image to view in full high resolution.</p>
+          </div>
+          <div class="poster-grid" id="view-gallery-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+      <div class="lightbox__overlay" id="lightboxOverlay"></div>
+      <div class="lightbox__container">
+        <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
+        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image">&#8249;</button>
+        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">&#8250;</button>
+        <div class="lightbox__content">
+          <div class="lightbox__media">
+            <img id="lightboxImg" src="" alt="" />
+          </div>
+          <div class="lightbox__info">
+            <div class="lightbox__meta">
+              <span id="lightboxTag" class="lightbox__tag"></span>
+              <span id="lightboxCounter" class="lightbox__counter"></span>
+            </div>
+            <h3 id="lightboxTitle" class="lightbox__title"></h3>
+            <p id="lightboxDesc" class="lightbox__desc"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer CTA -->
+    <section class="case-footer container">
+      <div class="case-footer__box">
+        <div>
+          <p class="eyebrow">Quills &amp; Ink Hub Care</p>
+          <h2>Plan with serenity, honour with grace</h2>
+          <p>Let our team assist your family with careful planning, tributes, and diaspora coordination.</p>
+        </div>
+        <div class="case-footer__actions">
+          <a href="/portfolio" class="btn btn--outline">&larr; Back to Portfolio</a>
+          <a href="/book" class="btn btn--peach">Book Consultation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+
+    const loadingEl = document.getElementById('view-loading');
+    const notFoundEl = document.getElementById('view-not-found');
+    const contentEl = document.getElementById('view-content');
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let galleryData = [];
+    let currentIndex = 0;
+
+    const lightbox = document.getElementById('lightbox');
+    const imgEl = document.getElementById('lightboxImg');
+    const titleEl = document.getElementById('lightboxTitle');
+    const tagEl = document.getElementById('lightboxTag');
+    const counterEl = document.getElementById('lightboxCounter');
+    const descEl = document.getElementById('lightboxDesc');
+
+    function updateLightbox(idx) {
+      if (!galleryData.length) return;
+      if (idx < 0) idx = galleryData.length - 1;
+      if (idx >= galleryData.length) idx = 0;
+      currentIndex = idx;
+      const item = galleryData[currentIndex];
+      if (imgEl) {
+        imgEl.src = item.src;
+        imgEl.alt = item.caption || '';
+      }
+      if (titleEl) titleEl.textContent = item.caption || 'Archival Photo';
+      if (tagEl) tagEl.textContent = item.tag || 'Gallery';
+      if (counterEl) counterEl.textContent = `${currentIndex + 1} of ${galleryData.length}`;
+      if (descEl) descEl.textContent = item.caption || '';
+    }
+
+    function openLightbox(idx) {
+      updateLightbox(idx);
+      lightbox?.classList.add('is-open');
+      lightbox?.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox?.classList.remove('is-open');
+      lightbox?.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lightboxClose')?.addEventListener('click', closeLightbox);
+    document.getElementById('lightboxOverlay')?.addEventListener('click', closeLightbox);
+    document.getElementById('lightboxPrev')?.addEventListener('click', () => updateLightbox(currentIndex - 1));
+    document.getElementById('lightboxNext')?.addEventListener('click', () => updateLightbox(currentIndex + 1));
+
+    window.addEventListener('keydown', (e) => {
+      if (!lightbox?.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') updateLightbox(currentIndex - 1);
+      if (e.key === 'ArrowRight') updateLightbox(currentIndex + 1);
+    });
+
+    async function init() {
+      if (!id) {
+        if (loadingEl) loadingEl.style.display = 'none';
+        if (notFoundEl) notFoundEl.style.display = 'block';
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/portfolio?id=${encodeURIComponent(id)}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Not found');
+        const data = await res.json();
+        const item = data.item;
+        if (!item) throw new Error('Missing item');
+
+        document.title = `${item.title} · Quills and Ink Hub`;
+        const bc = document.getElementById('view-breadcrumb');
+        if (bc) bc.textContent = item.title;
+
+        const isUpcoming = Boolean(item.effectively_upcoming);
+        const heroImg = document.getElementById('view-hero-img');
+        if (heroImg) {
+          heroImg.src = item.secondary_image || item.cover_image || '/images/og-preview.png';
+          heroImg.alt = item.title;
+        }
+
+        const scriptEl = document.getElementById('view-script');
+        if (scriptEl) scriptEl.textContent = isUpcoming ? 'Peaceful Transition' : 'Memorial Retrospective';
+
+        const badgesEl = document.getElementById('view-badges');
+        if (badgesEl) {
+          badgesEl.innerHTML = `
+            ${
+              isUpcoming
+                ? `<span class="case-hero__tag case-hero__tag--live"><span class="live-dot"></span> Upcoming · ${
+                    item.livestream_url ? 'Live Stream Available' : 'Scheduled'
+                  }</span>`
+                : `<span class="case-hero__tag">${escapeHtml(item.category || 'Memorial Showcase')}</span>`
+            }
+            ${item.tag ? `<span class="case-hero__tag">${escapeHtml(item.tag)}</span>` : ''}
+          `;
+        }
+
+        const titleNode = document.getElementById('view-title');
+        if (titleNode) titleNode.textContent = item.title;
+
+        const subNode = document.getElementById('view-subtitle');
+        if (subNode) {
+          subNode.textContent = [item.subtitle, item.venue].filter(Boolean).join(' · ');
+        }
+
+        // Facts strip
+        const factsEl = document.getElementById('view-facts');
+        if (factsEl) {
+          const facts = [];
+          if (item.event_date_label) facts.push({ label: 'Service Dates', val: item.event_date_label });
+          if (item.venue) facts.push({ label: 'Venue / Location', val: item.venue });
+          facts.push({ label: 'Category', val: item.category || 'Gatherings' });
+          facts.push({
+            label: 'Status',
+            val: isUpcoming ? 'Upcoming Memorial Program' : 'Completed Memorial Archive',
+          });
+          factsEl.innerHTML = facts
+            .map(
+              (f) => `
+              <div class="fact-card">
+                <span class="fact-label">${escapeHtml(f.label)}</span>
+                <strong class="fact-val">${escapeHtml(f.val)}</strong>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        // Live stream / social media banner
+        if (item.livestream_url || item.social_url) {
+          const banner = document.getElementById('view-links-banner');
+          const pill = document.getElementById('view-links-pill');
+          const heading = document.getElementById('view-links-heading');
+          const copy = document.getElementById('view-links-copy');
+          const actions = document.getElementById('view-links-actions');
+
+          if (banner) banner.style.display = 'block';
+          if (pill) {
+            pill.innerHTML = isUpcoming
+              ? '<span class="live-dot"></span> Live Stream &amp; Online Access'
+              : 'Service Replay &amp; Social Coverage';
+          }
+          if (heading) {
+            heading.textContent = isUpcoming
+              ? 'Join Online or Follow Official Updates'
+              : 'Watch Broadcast Replay &amp; Highlights';
+          }
+          if (copy) {
+            copy.textContent = isUpcoming
+              ? 'Family members and friends in Ghana and across the diaspora can join via the live broadcast or follow updates through the links alongside.'
+              : 'Revisit highlights, photos, and recorded broadcast coverage via the official links alongside.';
+          }
+          if (actions) {
+            let btns = '';
+            if (item.livestream_url) {
+              btns += `<a href="${escapeHtml(item.livestream_url)}" target="_blank" rel="noopener noreferrer" class="btn btn--peach btn--full">${escapeHtml(
+                item.livestream_label || (isUpcoming ? 'Join Live Stream' : 'Watch Broadcast Replay')
+              )}</a>`;
+            }
+            if (item.social_url) {
+              btns += `<a href="${escapeHtml(item.social_url)}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--full">${escapeHtml(
+                item.social_label || 'View Social Media Post'
+              )}</a>`;
+            }
+            actions.innerHTML = btns;
+          }
+        }
+
+        // Narrative
+        const narBadge = document.getElementById('view-narrative-badge');
+        if (narBadge) narBadge.textContent = isUpcoming ? 'Arrangements & Notice' : 'Service Retrospective';
+        const narHeading = document.getElementById('view-narrative-heading');
+        if (narHeading) {
+          narHeading.textContent = isUpcoming
+            ? 'Arrangements & Invitation to Mourn With Us'
+            : 'Honouring a Cherished Life With Care & Dignity';
+        }
+
+        const sumEl = document.getElementById('view-summary');
+        if (sumEl) sumEl.textContent = item.summary;
+
+        const detEl = document.getElementById('view-details');
+        if (detEl && item.details) {
+          const blocks = String(item.details)
+            .split(/\n{2,}/)
+            .map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br />')}</p>`)
+            .join('');
+          detEl.innerHTML = blocks;
+        }
+
+        // Sidebar meta
+        const metaEl = document.getElementById('view-sidebar-meta');
+        if (metaEl) {
+          metaEl.innerHTML = `
+            <li><span class="meta-title">Program</span><span class="meta-desc">${escapeHtml(item.title)}</span></li>
+            ${item.subtitle ? `<li><span class="meta-title">Details</span><span class="meta-desc">${escapeHtml(item.subtitle)}</span></li>` : ''}
+            ${item.event_date_label ? `<li><span class="meta-title">Dates</span><span class="meta-desc">${escapeHtml(item.event_date_label)}</span></li>` : ''}
+            ${item.venue ? `<li><span class="meta-title">Location</span><span class="meta-desc">${escapeHtml(item.venue)}</span></li>` : ''}
+            <li><span class="meta-title">Coordinated By</span><span class="meta-desc">Quills &amp; Ink Hub · Oyibi, Greater Accra</span></li>
+          `;
+        }
+
+        if (item.download_url) {
+          const ctaBox = document.getElementById('view-sidebar-cta');
+          if (ctaBox) {
+            ctaBox.innerHTML = `
+              <p>Download the commemorative keepsake brochure:</p>
+              <a href="${escapeHtml(item.download_url)}" download class="btn btn--outline btn--full" style="margin-bottom: 0.75rem;">${escapeHtml(
+                item.download_label || 'Download PDF Brochure'
+              )}</a>
+              <a href="/book" class="btn btn--peach btn--full">Book Consultation</a>
+            `;
+          }
+        }
+
+        // Gallery assembly (cover + secondary + extra gallery_json, deduplicated)
+        const seen = new Set();
+        const pushPhoto = (src, caption, tag) => {
+          if (!src || seen.has(src)) return;
+          seen.add(src);
+          galleryData.push({ src, caption: caption || item.title, tag: tag || item.category });
+        };
+
+        if (Array.isArray(item.gallery) && item.gallery.length > 0) {
+          item.gallery.forEach((g) => pushPhoto(g.src, g.caption, g.tag));
+        }
+        pushPhoto(item.cover_image, item.title, 'Official Notice / Cover');
+        pushPhoto(item.secondary_image, `${item.title} — Invitation & Arrangements`, 'Invitation / Photo');
+
+        if (galleryData.length > 0) {
+          const galSection = document.getElementById('view-gallery-section');
+          const galGrid = document.getElementById('view-gallery-grid');
+          if (galSection) galSection.style.display = 'block';
+          if (galGrid) {
+            galGrid.innerHTML = galleryData
+              .map(
+                (g, idx) => `
+                <figure class="poster-card" data-index="${idx}">
+                  <div class="poster-card__image-container">
+                    <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.caption)}" loading="lazy" />
+                    <span class="poster-card__tag">${escapeHtml(g.tag || 'Gallery')}</span>
+                    <button type="button" class="poster-card__zoom-btn" aria-label="Enlarge image" data-zoom-idx="${idx}">+</button>
+                  </div>
+                  <figcaption class="poster-card__caption">
+                    <div class="poster-card__header-line">
+                      <span class="poster-card__num">${idx + 1 < 10 ? `0${idx + 1}` : idx + 1}</span>
+                      <h3 class="poster-card__title">${escapeHtml(g.caption)}</h3>
+                    </div>
+                  </figcaption>
+                </figure>
+              `
+              )
+              .join('');
+
+            galGrid.querySelectorAll('.poster-card__image-container').forEach((el) => {
+              el.addEventListener('click', () => {
+                const p = el.closest('.poster-card');
+                const idx = p ? parseInt(p.getAttribute('data-index') || '0', 10) : 0;
+                openLightbox(idx);
+              });
+            });
+          }
+        }
+
+        if (loadingEl) loadingEl.style.display = 'none';
+        if (contentEl) contentEl.style.display = 'block';
+      } catch (err) {
+        if (loadingEl) loadingEl.style.display = 'none';
+        if (notFoundEl) notFoundEl.style.display = 'block';
+      }
+    }
+
+    init();
+  })();
+</script>
+
+<style>
+  .breadcrumb { padding: 1.5rem 0 0.5rem; font-size: 0.8rem; letter-spacing: 0.05em; }
+  .breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .breadcrumb a { color: var(--color-muted); text-decoration: none; }
+  .breadcrumb .sep { color: var(--color-line); margin: 0 0.2rem; }
+  .breadcrumb [aria-current='page'] { color: var(--color-charcoal); font-weight: 500; }
+
+  .view-state { padding: 6rem 1.5rem; text-align: center; }
+  .view-state h2 { font-size: 2rem; color: var(--color-charcoal); margin: 0.5rem 0; }
+  .view-state p { color: var(--color-muted); font-family: var(--font-serif); font-size: 1.1rem; }
+
+  .case-hero { position: relative; min-height: 55vh; display: grid; place-items: end stretch; color: white; overflow: hidden; margin-top: 0.5rem; }
+  .case-hero__bg { position: absolute; inset: 0; }
+  .case-hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; filter: brightness(0.55); }
+  .case-hero__overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,22,18,0.4) 0%, rgba(26,22,18,0.88) 100%); }
+  .case-hero__content { position: relative; z-index: 1; padding: 6rem 0 4rem; max-width: 900px; }
+  .case-hero__script { font-size: clamp(2.4rem, 4vw, 3.2rem); margin: 0 0 0.5rem; color: var(--color-blush); }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.25rem; }
+  .case-hero__tag { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(201,168,146,0.35); border: 1px solid rgba(232,213,196,0.4); color: #fff; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.42rem 0.95rem; border-radius: 999px; }
+  .case-hero__tag--live { background: rgba(168, 66, 43, 0.88); font-weight: 600; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff6b4a; display: inline-block; }
+  .case-hero__title { font-family: var(--font-serif); font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.15; color: #fff; margin: 0 0 0.85rem; }
+  .case-hero__alias { font-size: 1.05rem; color: rgba(255,255,255,0.9); }
+
+  .facts-strip { background: var(--color-white); border-bottom: 1px solid var(--color-line); padding: 2.25rem 0; }
+  .facts-strip__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .fact-card { border-left: 2px solid var(--color-peach); padding-left: 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .fact-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-muted); }
+  .fact-val { font-family: var(--font-serif); font-size: 1.1rem; color: var(--color-charcoal); font-weight: 500; }
+
+  .livestream-banner { padding-top: 3.5rem; }
+  .livestream-card { background: linear-gradient(135deg, #221c16 0%, #34291f 100%); color: #faf8f5; border: 1px solid rgba(201,168,146,0.35); border-radius: 8px; padding: 2.5rem; display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .livestream-card { grid-template-columns: 1.45fr 0.85fr; align-items: center; } }
+  .livestream-pill { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(201,168,146,0.45); color: var(--color-blush); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; padding: 0.38rem 0.85rem; border-radius: 999px; margin-bottom: 1rem; }
+  .livestream-card__info h2 { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.8vw, 2.2rem); color: #fff; margin-bottom: 0.65rem; }
+  .livestream-card__info p { color: rgba(250,248,245,0.88); font-size: 0.98rem; line-height: 1.7; }
+  .livestream-card__actions { display: grid; gap: 0.85rem; }
+  .livestream-card__actions .btn--outline { border-color: rgba(232,213,196,0.5); color: #faf8f5; }
+
+  .case-narrative { padding: 4.5rem 0 4rem; }
+  .narrative-grid { display: grid; grid-template-columns: 1fr; gap: 3.5rem; }
+  @media (min-width: 900px) { .narrative-grid { grid-template-columns: 1.85fr 1fr; } }
+  .section-badge { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-peach-deep); font-weight: 600; margin-bottom: 0.6rem; }
+  .narrative-main h2 { font-family: var(--font-serif); font-size: clamp(1.9rem, 3.2vw, 2.55rem); color: var(--color-charcoal); margin-bottom: 1.25rem; }
+  .narrative-main .lead { font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.75; color: var(--color-wood); font-style: italic; margin-bottom: 1.5rem; }
+  .view-details-body p { font-size: 1.02rem; line-height: 1.8; color: var(--color-ink); margin-bottom: 1.15rem; }
+
+  .sidebar-card { background: var(--color-white); border: 1px solid var(--color-line); padding: 2.25rem 1.75rem; position: sticky; top: 6rem; box-shadow: var(--shadow-soft); }
+  .sidebar-card h3 { font-family: var(--font-serif); font-size: 1.5rem; color: var(--color-charcoal); margin: 0 0 1.25rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--color-line); }
+  .meta-list { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 1.15rem; }
+  .meta-title { display: block; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.2rem; }
+  .meta-desc { font-size: 0.95rem; color: var(--color-charcoal); line-height: 1.55; }
+  .sidebar-cta { background: var(--color-soft); padding: 1.25rem; text-align: center; border: 1px dashed var(--color-peach); }
+  .sidebar-cta p { font-size: 0.88rem; color: var(--color-wood); margin: 0 0 1rem; }
+  .btn--full { width: 100%; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
+
+  .case-gallery { background: var(--color-ivory); border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 5rem 0 6rem; }
+  .case-gallery__header { max-width: 760px; margin-bottom: 3rem; }
+  .case-gallery__header h2 { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 2.75rem); color: var(--color-charcoal); margin: 0.4rem 0 0.85rem; }
+  .gallery-sub { font-size: 1.05rem; color: var(--color-muted); }
+
+  .poster-grid { display: grid; grid-template-columns: 1fr; gap: 2.25rem; }
+  @media (min-width: 860px) { .poster-grid { grid-template-columns: repeat(2, 1fr); align-items: start; } }
+  .poster-card { background: var(--color-white); border: 1px solid var(--color-line); margin: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .poster-card__image-container { position: relative; background: var(--color-soft); padding: 1.25rem; cursor: pointer; display: grid; place-items: center; min-height: 340px; }
+  .poster-card__image-container img { width: 100%; max-height: 540px; object-fit: contain; }
+  .poster-card__tag { position: absolute; top: 0.85rem; left: 0.85rem; background: rgba(26,22,18,0.8); color: #fff; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.3rem 0.65rem; border-radius: 3px; }
+  .poster-card__zoom-btn { position: absolute; bottom: 0.85rem; right: 0.85rem; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.95); border: 1px solid var(--color-line); font-size: 1.2rem; color: var(--color-charcoal); cursor: pointer; display: grid; place-items: center; }
+  .poster-card__caption { padding: 1.4rem; }
+  .poster-card__header-line { display: flex; align-items: baseline; gap: 0.6rem; }
+  .poster-card__num { font-size: 0.75rem; font-weight: 600; color: var(--color-peach-deep); }
+  .poster-card__title { font-family: var(--font-serif); font-size: 1.3rem; color: var(--color-charcoal); margin: 0; }
+
+  .lightbox { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1.5rem; }
+  .lightbox.is-open { display: flex; }
+  .lightbox__overlay { position: absolute; inset: 0; background: rgba(18,14,11,0.92); backdrop-filter: blur(10px); }
+  .lightbox__container { position: relative; z-index: 2; max-width: 1120px; width: 100%; max-height: 92vh; background: var(--color-white); display: flex; flex-direction: column; overflow-y: auto; }
+  @media (min-width: 860px) { .lightbox__container { flex-direction: row; max-height: 88vh; } }
+  .lightbox__close { position: absolute; top: 0.75rem; right: 0.85rem; z-index: 10; width: 36px; height: 36px; background: rgba(255,255,255,0.95); border: 1px solid var(--color-line); border-radius: 50%; font-size: 1.5rem; cursor: pointer; display: grid; place-items: center; }
+  .lightbox__nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; width: 44px; height: 44px; background: rgba(255,255,255,0.9); border: 1px solid var(--color-line); border-radius: 50%; font-size: 1.6rem; cursor: pointer; display: grid; place-items: center; }
+  .lightbox__nav--prev { left: 1rem; }
+  .lightbox__nav--next { right: 1rem; }
+  @media (min-width: 860px) { .lightbox__nav--next { right: 340px; } }
+  .lightbox__content { display: flex; flex-direction: column; width: 100%; }
+  @media (min-width: 860px) { .lightbox__content { flex-direction: row; } }
+  .lightbox__media { flex: 1; background: #0f0d0b; display: flex; align-items: center; justify-content: center; min-height: 350px; max-height: 70vh; }
+  @media (min-width: 860px) { .lightbox__media { max-height: 88vh; } }
+  .lightbox__media img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .lightbox__info { width: 100%; padding: 2.25rem 2rem; background: var(--color-white); display: flex; flex-direction: column; gap: 0.85rem; }
+  @media (min-width: 860px) { .lightbox__info { width: 340px; flex-shrink: 0; } }
+  .lightbox__meta { display: flex; justify-content: space-between; font-size: 0.72rem; }
+  .lightbox__tag { letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-peach-deep); font-weight: 600; }
+  .lightbox__title { font-family: var(--font-serif); font-size: 1.55rem; color: var(--color-charcoal); margin: 0; }
+  .lightbox__desc { font-size: 0.96rem; color: var(--color-ink); line-height: 1.7; }
+
+  .case-footer { padding: 4.5rem 0 6rem; }
+  .case-footer__box { background: var(--color-soft); border: 1px solid var(--color-line); padding: 3rem 2.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; }
+  .case-footer__box h2 { font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--color-charcoal); margin: 0.35rem 0 0.6rem; }
+  .case-footer__box p { font-size: 1.05rem; color: var(--color-muted); max-width: 580px; }
+  .case-footer__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .btn--outline { background: transparent; border: 1px solid var(--color-charcoal); color: var(--color-charcoal); }
+  .btn--outline:hover { background: var(--color-charcoal); color: #fff; }
+</style>

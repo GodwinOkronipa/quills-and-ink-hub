@@ -52,3 +52,54 @@ CREATE TABLE IF NOT EXISTS daily_aggregates (
   whatsapp_clicks INTEGER DEFAULT 0,
   consultations INTEGER DEFAULT 0
 );
+
+-- 4. Portfolio, Upcoming Programs & Home Stream CMS (CRUD)
+CREATE TABLE IF NOT EXISTS portfolio_items (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  subtitle TEXT,
+  category TEXT NOT NULL DEFAULT 'Gatherings',
+  tag TEXT,
+  summary TEXT NOT NULL,
+  details TEXT,
+  event_date_label TEXT,
+  event_end_iso TEXT,
+  venue TEXT,
+  is_upcoming INTEGER DEFAULT 0,
+  show_on_home INTEGER DEFAULT 0,
+  show_in_portfolio INTEGER DEFAULT 1,
+  livestream_url TEXT,
+  livestream_label TEXT,
+  social_url TEXT,
+  social_label TEXT,
+  detail_url TEXT,
+  download_url TEXT,
+  download_label TEXT,
+  read_more_url TEXT,
+  cover_image TEXT,
+  secondary_image TEXT,
+  gallery_json TEXT DEFAULT '[]',
+  sort_order INTEGER DEFAULT 100,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_portfolio_upcoming ON portfolio_items (is_upcoming, show_on_home, show_in_portfolio);
+CREATE INDEX IF NOT EXISTS idx_portfolio_order ON portfolio_items (sort_order, created_at);
+
+-- 5. Uploaded Portfolio Images & Media Blobs
+CREATE TABLE IF NOT EXISTS portfolio_media (
+  id TEXT PRIMARY KEY,
+  filename TEXT,
+  mime_type TEXT NOT NULL,
+  data_base64 TEXT NOT NULL,
+  size_bytes INTEGER DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 6. Internal Site Settings / Seed State
+CREATE TABLE IF NOT EXISTS site_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);

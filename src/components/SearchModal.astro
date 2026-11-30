@@ -1,5 +1,6 @@
 ---
 // Instant Site Search Modal for Quills and Ink Hub
+import { REGINA_EVENT_END_ISO } from '../data/upcomingEvent';
 ---
 
 <dialog id="site-search-modal" class="search-modal" aria-labelledby="search-modal-title">
@@ -54,8 +55,9 @@
   </div>
 </dialog>
 
-<script is:inline>
+<script is:inline define:vars={{ reginaEventEndIso: REGINA_EVENT_END_ISO }}>
   (() => {
+    const isReginaPast = Date.now() > Date.parse(reginaEventEndIso);
     const searchModal = document.getElementById('site-search-modal');
     const searchInput = document.getElementById('site-search-input');
     const clearBtn = document.getElementById('search-clear');
@@ -173,20 +175,32 @@
         keywords: ['diaspora', 'abroad', 'overseas', 'uk', 'us', 'whatsapp updates', 'timezone'],
       },
       {
+        title: isReginaPast
+          ? 'Memorial Service · Mrs. Regina Evelyn Naana Adu-Asare'
+          : 'Upcoming Memorial & Live Stream · Mrs. Regina Evelyn Naana Adu-Asare',
+        description: isReginaPast
+          ? 'Memorial rites held on Saturday 12th & Sunday 13th December, 2026 in Amrahia-Otinibi and Achimota.'
+          : 'Funeral rites and live broadcast on Saturday 12th & Sunday 13th December, 2026 in Amrahia-Otinibi and Achimota.',
+        url: '/portfolio/regina-evelyn-naana-adu-asare',
+        category: 'diaspora',
+        tag: isReginaPast ? 'Memorial Retrospective' : 'Upcoming · Live Stream',
+        keywords: ['regina', 'evelyn', 'naana', 'adu-asare', 'adwoa amissah', 'upcoming', 'live stream', 'livestream', 'december 2026', 'amrahia', 'otinibi', 'honey crisp'],
+      },
+      {
         title: 'Book a Listening Consultation',
-        description: 'Schedule a calm, listening-first conversation in person in Accra or via Zoom/WhatsApp worldwide.',
+        description: 'Schedule a calm, listening-first conversation in person in Oyibi, Accra or via Zoom/WhatsApp worldwide.',
         url: '/book',
         category: 'package',
         tag: 'Consultation',
-        keywords: ['book', 'schedule', 'consultation', 'meeting', 'zoom', 'quote'],
+        keywords: ['book', 'schedule', 'consultation', 'meeting', 'zoom', 'quote', 'oyibi'],
       },
       {
         title: 'Direct Contact & WhatsApp Desk',
-        description: 'Connect directly with our planning and literary desk for urgent arrangements or initial inquiries.',
+        description: 'Connect directly with our planning desk at 15th Street, Ayensu River Estates, Oyibi for urgent arrangements or inquiries.',
         url: '/contact',
         category: 'literary',
         tag: 'Contact Support',
-        keywords: ['contact', 'whatsapp', 'phone', 'email', 'inquiry', 'accra office'],
+        keywords: ['contact', 'whatsapp', 'phone', 'email', 'inquiry', 'accra office', 'oyibi', 'ayensu river estates', '15th street'],
       },
     ];
 

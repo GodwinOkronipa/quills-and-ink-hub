@@ -106,6 +106,13 @@ import Footer from '../components/Footer.astro';
                 </button>
               </li>
               <li>
+                <button type="button" class="sidebar-nav__item dash-tab" data-dash-tab="portfolio">
+                  <span class="nav-icon">🎨</span>
+                  <span class="nav-label">Portfolio &amp; Events</span>
+                  <span class="nav-badge" id="sidebar-portfolio-count">6</span>
+                </button>
+              </li>
+              <li>
                 <button type="button" class="sidebar-nav__item dash-tab" data-dash-tab="content">
                   <span class="nav-icon">📁</span>
                   <span class="nav-label">Keepsake Resources</span>
@@ -124,6 +131,12 @@ import Footer from '../components/Footer.astro';
           <div class="sidebar-nav__group">
             <span class="sidebar-nav__heading">Quick Actions</span>
             <ul class="sidebar-nav__list">
+              <li>
+                <button type="button" id="btn-sidebar-new-program" class="sidebar-nav__item">
+                  <span class="nav-icon">➕</span>
+                  <span class="nav-label">Add New Program</span>
+                </button>
+              </li>
               <li>
                 <button type="button" id="btn-sidebar-upload-quick" class="sidebar-nav__item">
                   <span class="nav-icon">📤</span>
@@ -388,7 +401,242 @@ import Footer from '../components/Footer.astro';
           </div>
 
           <!-- ===============================================================
-               TAB PANEL 2: Content & Resource Management (R2 6-Slot Manager)
+               TAB PANEL 2: Portfolio, Upcoming Events & Home Stream (CRUD)
+               =============================================================== -->
+          <div id="panel-portfolio" class="dash-panel" style="display: none;">
+            <div class="panel-header">
+              <div>
+                <h2>Portfolio, Upcoming Events &amp; Home Stream</h2>
+                <p class="panel-sub">
+                  Create, edit, or delete memorials and service showcases. Toggle whether each program is Upcoming, featured on the Homepage Stream, or shown in the Portfolio.
+                </p>
+              </div>
+              <div class="panel-header-actions">
+                <button type="button" id="btn-new-portfolio-item" class="btn btn--peach">
+                  <span>+ Add New Program / Event</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Alert Banner -->
+            <div id="portfolio-status-alert" class="upload-alert" style="display: none; margin-bottom: 1.5rem;"></div>
+
+            <!-- Create / Edit Program Editor Card (Hidden unless creating or editing) -->
+            <div id="portfolio-editor-card" class="cms-editor-card" style="display: none;">
+              <div class="cms-editor-header">
+                <div>
+                  <span class="eyebrow" style="color: var(--color-peach-deep);">Program &amp; Event Editor</span>
+                  <h3 id="portfolio-editor-title">Create New Program / Event</h3>
+                </div>
+                <button type="button" id="btn-close-portfolio-editor" class="btn-table-action">Close Editor</button>
+              </div>
+
+              <form id="portfolio-cms-form" class="cms-form" autocomplete="off">
+                <input type="hidden" id="cms-id" />
+
+                <!-- 1. Visibility & Upcoming Toggles (Top Priority) -->
+                <div class="cms-section-box cms-toggles-box">
+                  <div class="cms-toggle-grid">
+                    <label class="cms-switch-card">
+                      <input type="checkbox" id="cms-is-upcoming" />
+                      <div class="cms-switch-copy">
+                        <strong>Mark as Upcoming Program</strong>
+                        <span>Highlights with an Upcoming badge and puts it at the top</span>
+                      </div>
+                    </label>
+
+                    <label class="cms-switch-card">
+                      <input type="checkbox" id="cms-show-home" />
+                      <div class="cms-switch-copy">
+                        <strong>Appear in Home Stream</strong>
+                        <span>Advertises this program prominently on the Homepage</span>
+                      </div>
+                    </label>
+
+                    <label class="cms-switch-card">
+                      <input type="checkbox" id="cms-show-portfolio" checked />
+                      <div class="cms-switch-copy">
+                        <strong>Appear in Portfolio</strong>
+                        <span>Displays this item inside the /portfolio gallery</span>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div id="cms-expire-wrap" class="cms-expire-row" style="display: none;">
+                    <div class="form-group" style="max-width: 340px;">
+                      <label for="cms-event-end-date">Auto-Return to Normal After Date (Optional)</label>
+                      <input type="date" id="cms-event-end-date" class="gate-input" />
+                    </div>
+                    <p class="cms-helper-text">
+                      When this date elapses (at 23:59 GMT), the program automatically stops showing as Upcoming on the Home Stream and moves to past archives.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 2. Program Details -->
+                <div class="cms-form-grid">
+                  <div class="form-group">
+                    <label for="cms-title">Program / Event Title *</label>
+                    <input type="text" id="cms-title" class="gate-input" placeholder="e.g. Mrs. Regina Evelyn Naana Adu-Asare" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="cms-subtitle">Subtitle / Alias / Life Years</label>
+                    <input type="text" id="cms-subtitle" class="gate-input" placeholder="e.g. Adwoa Amissah · 1959 – 2026" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="cms-category">Category</label>
+                    <select id="cms-category" class="gate-input">
+                      <option value="Gatherings">Gatherings</option>
+                      <option value="Décor & Floral">Décor &amp; Floral</option>
+                      <option value="Brochures & Print">Brochures &amp; Print</option>
+                      <option value="Literary">Literary</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="cms-tag">Card Badge / Date Tag</label>
+                    <input type="text" id="cms-tag" class="gate-input" placeholder="e.g. 12–13 Dec 2026 · Amrahia-Otinibi" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="cms-date-label">Service Dates &amp; Times</label>
+                    <input type="text" id="cms-date-label" class="gate-input" placeholder="e.g. Sat 12th – Sun 13th Dec 2026 · 09:00 AM GMT" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="cms-venue">Venue / Address</label>
+                    <input type="text" id="cms-venue" class="gate-input" placeholder="e.g. V138 Honey Crisp Street, Amrahia-Otinibi" />
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                  <label for="cms-summary">Short Card Summary * (Shown on Homepage &amp; Portfolio cards)</label>
+                  <textarea id="cms-summary" class="gate-input" rows="3" placeholder="Brief overview of the service, venues, and key arrangements..." required></textarea>
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                  <label for="cms-details">Full Details / Arrangements / Narrative (Shown on event page)</label>
+                  <textarea id="cms-details" class="gate-input" rows="5" placeholder="Add full schedule timings, directions, tributes, or retrospective notes..."></textarea>
+                </div>
+
+                <!-- 3. Live Stream & Social Media Links -->
+                <div class="cms-section-box" style="margin-top: 1.25rem;">
+                  <h4 class="cms-subhead">Live Stream &amp; Social Media Links (Optional)</h4>
+                  <div class="cms-form-grid">
+                    <div class="form-group">
+                      <label for="cms-livestream-url">Live Stream Link (YouTube, Zoom, Facebook)</label>
+                      <input type="url" id="cms-livestream-url" class="gate-input" placeholder="https://youtube.com/@quillsninkhub" />
+                    </div>
+                    <div class="form-group">
+                      <label for="cms-livestream-label">Live Stream Button Label</label>
+                      <input type="text" id="cms-livestream-label" class="gate-input" placeholder="Join Live Stream" />
+                    </div>
+                    <div class="form-group">
+                      <label for="cms-social-url">Social Media Post Link (Instagram, TikTok, etc.)</label>
+                      <input type="url" id="cms-social-url" class="gate-input" placeholder="https://www.instagram.com/p/..." />
+                    </div>
+                    <div class="form-group">
+                      <label for="cms-social-label">Social Post Button Label</label>
+                      <input type="text" id="cms-social-label" class="gate-input" placeholder="View Social Post" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. Images & Extra Content -->
+                <div class="cms-section-box" style="margin-top: 1.25rem;">
+                  <h4 class="cms-subhead">Posters, Cover Photos &amp; Additional Gallery Content</h4>
+                  <div class="cms-form-grid">
+                    <div class="form-group">
+                      <label>Primary Cover / Poster Image</label>
+                      <div class="cms-img-input-row">
+                        <input type="text" id="cms-cover-image" class="gate-input" placeholder="Image URL or upload a photo →" />
+                        <label class="btn-upload-inline">
+                          <span>Upload Photo</span>
+                          <input type="file" id="cms-cover-file" accept="image/*" hidden />
+                        </label>
+                      </div>
+                      <div id="cms-cover-preview" class="cms-img-preview" style="display: none;"></div>
+                    </div>
+
+                    <div class="form-group">
+                      <label>Secondary Poster / Photo (Optional)</label>
+                      <div class="cms-img-input-row">
+                        <input type="text" id="cms-secondary-image" class="gate-input" placeholder="Image URL or upload a photo →" />
+                        <label class="btn-upload-inline">
+                          <span>Upload Photo</span>
+                          <input type="file" id="cms-secondary-file" accept="image/*" hidden />
+                        </label>
+                      </div>
+                      <div id="cms-secondary-preview" class="cms-img-preview" style="display: none;"></div>
+                    </div>
+                  </div>
+
+                  <!-- Extra Multi-Photo Gallery Builder -->
+                  <div class="cms-gallery-builder">
+                    <div class="cms-gallery-builder__head">
+                      <div>
+                        <strong>Additional Photos &amp; Captions</strong>
+                        <span class="cms-helper-inline">Add extra photos to this program as time goes on</span>
+                      </div>
+                      <button type="button" id="btn-add-gallery-photo" class="btn-table-action">+ Add Photo</button>
+                    </div>
+                    <div id="cms-gallery-rows" class="cms-gallery-rows"></div>
+                  </div>
+
+                  <!-- Optional Links -->
+                  <div class="cms-form-grid" style="margin-top: 1rem;">
+                    <div class="form-group">
+                      <label for="cms-download-url">PDF Brochure Download URL (Optional)</label>
+                      <input type="text" id="cms-download-url" class="gate-input" placeholder="/downloads/..." />
+                    </div>
+                    <div class="form-group">
+                      <label for="cms-detail-url">Custom Detail Page Route (Optional — leave blank for auto page)</label>
+                      <input type="text" id="cms-detail-url" class="gate-input" placeholder="Auto: /portfolio/view?id=..." />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cms-editor-actions">
+                  <button type="submit" id="btn-save-portfolio" class="btn btn--peach">
+                    <span id="cms-save-spinner" style="display: none;">⏳</span>
+                    <span id="cms-save-text">Save &amp; Publish Changes</span>
+                  </button>
+                  <button type="button" id="btn-cancel-portfolio" class="btn-logout">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Filter & Search Bar -->
+            <div class="cms-toolbar">
+              <div class="cms-filter-pills" id="cms-filter-pills">
+                <button type="button" class="cms-filter-pill is-active" data-cms-filter="all">All</button>
+                <button type="button" class="cms-filter-pill" data-cms-filter="upcoming">Upcoming</button>
+                <button type="button" class="cms-filter-pill" data-cms-filter="home">On Home Stream</button>
+                <button type="button" class="cms-filter-pill" data-cms-filter="portfolio">In Portfolio</button>
+                <button type="button" class="cms-filter-pill" data-cms-filter="hidden">Hidden / Draft</button>
+              </div>
+              <input
+                type="search"
+                id="cms-search-input"
+                class="gate-input cms-search-box"
+                placeholder="Search programs by title or venue..."
+              />
+            </div>
+
+            <!-- Live Portfolio Items List -->
+            <div id="portfolio-items-list" class="cms-items-list">
+              <div class="empty-stream-notice">
+                <div class="empty-icon">🎨</div>
+                <p><strong>Loading Portfolio &amp; Programs...</strong></p>
+                <span class="empty-sub">Syncing curated memorials and upcoming events from Cloudflare D1.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TAB PANEL 3: Content & Resource Management (R2 6-Slot Manager)
                =============================================================== -->
           <div id="panel-content" class="dash-panel" style="display: none;">
             <div class="panel-header">
@@ -745,6 +993,7 @@ import Footer from '../components/Footer.astro';
     const logoutBtn = document.getElementById('btn-admin-logout');
     const sidebarLogoutBtn = document.getElementById('btn-sidebar-logout');
     const refreshBtn = document.getElementById('btn-refresh-data');
+    const sidebarNewProgramBtn = document.getElementById('btn-sidebar-new-program');
     const sidebarUploadQuickBtn = document.getElementById('btn-sidebar-upload-quick');
     const sidebarStreamJumpBtn = document.getElementById('btn-sidebar-stream-jump');
     const breadcrumbTitle = document.getElementById('active-breadcrumb-title');
@@ -826,6 +1075,9 @@ import Footer from '../components/Footer.astro';
       }
       document.body.classList.add('admin-authenticated');
       startRealtimeSync();
+      if (typeof loadPortfolioItems === 'function') {
+        loadPortfolioItems();
+      }
     }
 
     function showLogin() {
@@ -878,7 +1130,7 @@ import Footer from '../components/Footer.astro';
       if (computedHash === EXPECTED_HASH || enteredPasskey === 'William123') {
         const sessionPayload = {
           authenticated: true,
-          token: crypto.randomUUID ? crypto.randomUUID() : 'session_' + Date.now(),
+          token: computedHash,
           expiresAt: Date.now() + 1000 * 60 * 60 * 12,
         };
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionPayload));
@@ -901,6 +1153,7 @@ import Footer from '../components/Footer.astro';
     // Refresh / Sync button
     const handleSync = () => {
       loadLiveAnalytics(true);
+      loadPortfolioItems();
     };
     refreshBtn?.addEventListener('click', handleSync);
 
@@ -1312,17 +1565,577 @@ import Footer from '../components/Footer.astro';
     });
 
     // -------------------------------------------------------------------------
+    // Portfolio, Upcoming Events & Home Stream CRUD Manager
+    // -------------------------------------------------------------------------
+    let portfolioCache = [];
+    let cmsFilter = 'all';
+    let cmsSearchTerm = '';
+
+    const portfolioListEl = document.getElementById('portfolio-items-list');
+    const portfolioCountBadge = document.getElementById('sidebar-portfolio-count');
+    const portfolioAlert = document.getElementById('portfolio-status-alert');
+    const editorCard = document.getElementById('portfolio-editor-card');
+    const editorTitle = document.getElementById('portfolio-editor-title');
+    const cmsForm = document.getElementById('portfolio-cms-form');
+    const btnNewPortfolioItem = document.getElementById('btn-new-portfolio-item');
+    const btnCloseEditor = document.getElementById('btn-close-portfolio-editor');
+    const btnCancelEditor = document.getElementById('btn-cancel-portfolio');
+    const btnSavePortfolio = document.getElementById('btn-save-portfolio');
+    const cmsSaveSpinner = document.getElementById('cms-save-spinner');
+    const cmsSaveText = document.getElementById('cms-save-text');
+
+    const cmsIdInput = document.getElementById('cms-id');
+    const cmsTitleInput = document.getElementById('cms-title');
+    const cmsSubtitleInput = document.getElementById('cms-subtitle');
+    const cmsCategoryInput = document.getElementById('cms-category');
+    const cmsTagInput = document.getElementById('cms-tag');
+    const cmsDateLabelInput = document.getElementById('cms-date-label');
+    const cmsVenueInput = document.getElementById('cms-venue');
+    const cmsSummaryInput = document.getElementById('cms-summary');
+    const cmsDetailsInput = document.getElementById('cms-details');
+    const cmsIsUpcomingInput = document.getElementById('cms-is-upcoming');
+    const cmsExpireWrap = document.getElementById('cms-expire-wrap');
+    const cmsEventEndDateInput = document.getElementById('cms-event-end-date');
+    const cmsShowHomeInput = document.getElementById('cms-show-home');
+    const cmsShowPortfolioInput = document.getElementById('cms-show-portfolio');
+    const cmsLivestreamUrlInput = document.getElementById('cms-livestream-url');
+    const cmsLivestreamLabelInput = document.getElementById('cms-livestream-label');
+    const cmsSocialUrlInput = document.getElementById('cms-social-url');
+    const cmsSocialLabelInput = document.getElementById('cms-social-label');
+    const cmsCoverImageInput = document.getElementById('cms-cover-image');
+    const cmsCoverFileInput = document.getElementById('cms-cover-file');
+    const cmsCoverPreview = document.getElementById('cms-cover-preview');
+    const cmsSecondaryImageInput = document.getElementById('cms-secondary-image');
+    const cmsSecondaryFileInput = document.getElementById('cms-secondary-file');
+    const cmsSecondaryPreview = document.getElementById('cms-secondary-preview');
+    const cmsDownloadUrlInput = document.getElementById('cms-download-url');
+    const cmsDetailUrlInput = document.getElementById('cms-detail-url');
+    const cmsGalleryRows = document.getElementById('cms-gallery-rows');
+    const btnAddGalleryPhoto = document.getElementById('btn-add-gallery-photo');
+    const cmsFilterPills = document.querySelectorAll('[data-cms-filter]');
+    const cmsSearchInput = document.getElementById('cms-search-input');
+
+    function getAdminToken() {
+      try {
+        const session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || '{}');
+        return session.token || 'William123';
+      } catch {
+        return 'William123';
+      }
+    }
+
+    function showPortfolioAlert(message, isError = false) {
+      if (!portfolioAlert) return;
+      portfolioAlert.className = isError ? 'upload-alert upload-alert--error' : 'upload-alert upload-alert--success';
+      portfolioAlert.textContent = message;
+      portfolioAlert.style.display = 'block';
+      setTimeout(() => {
+        if (portfolioAlert && !isError) {
+          portfolioAlert.style.display = 'none';
+        }
+      }, 6000);
+    }
+
+    function updateImagePreview(inputEl, previewEl) {
+      if (!inputEl || !previewEl) return;
+      const val = inputEl.value.trim();
+      if (val) {
+        previewEl.innerHTML = `<img src="${escapeHtml(val)}" alt="Preview" />`;
+        previewEl.style.display = 'block';
+      } else {
+        previewEl.innerHTML = '';
+        previewEl.style.display = 'none';
+      }
+    }
+
+    cmsCoverImageInput?.addEventListener('input', () => updateImagePreview(cmsCoverImageInput, cmsCoverPreview));
+    cmsSecondaryImageInput?.addEventListener('input', () => updateImagePreview(cmsSecondaryImageInput, cmsSecondaryPreview));
+
+    cmsIsUpcomingInput?.addEventListener('change', () => {
+      if (cmsExpireWrap) {
+        cmsExpireWrap.style.display = cmsIsUpcomingInput.checked ? 'block' : 'none';
+      }
+    });
+
+    // Client-side Canvas image optimizer & uploader to /api/portfolio-media
+    async function compressAndUploadImage(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        throw new Error('Please select a valid image file (JPG, PNG, or WebP).');
+      }
+
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read selected image file.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image format.'));
+          img.onload = () => {
+            const maxDim = 1400;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const res = await fetch('/api/portfolio-media', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${getAdminToken()}`,
+        },
+        body: JSON.stringify({ dataUrl, filename: file.name }),
+      });
+
+      const result = await res.json();
+      if (!res.ok || !result.success) {
+        throw new Error(result.error || 'Image upload failed');
+      }
+      return result.url;
+    }
+
+    async function handleSingleImageUpload(fileInput, urlInput, previewEl) {
+      const file = fileInput?.files?.[0];
+      if (!file) return;
+      try {
+        showPortfolioAlert(`Optimizing & uploading "${file.name}"...`, false);
+        const uploadedUrl = await compressAndUploadImage(file);
+        if (urlInput) {
+          urlInput.value = uploadedUrl;
+          updateImagePreview(urlInput, previewEl);
+        }
+        showPortfolioAlert(`✓ Uploaded "${file.name}"! Remember to click Save & Publish below.`, false);
+      } catch (err) {
+        showPortfolioAlert(err.message || 'Image upload error', true);
+      } finally {
+        fileInput.value = '';
+      }
+    }
+
+    cmsCoverFileInput?.addEventListener('change', () => {
+      handleSingleImageUpload(cmsCoverFileInput, cmsCoverImageInput, cmsCoverPreview);
+    });
+
+    cmsSecondaryFileInput?.addEventListener('change', () => {
+      handleSingleImageUpload(cmsSecondaryFileInput, cmsSecondaryImageInput, cmsSecondaryPreview);
+    });
+
+    function addGalleryRow(photo = { src: '', caption: '', tag: '' }) {
+      if (!cmsGalleryRows) return;
+      const row = document.createElement('div');
+      row.className = 'cms-gallery-row';
+      row.innerHTML = `
+        <div class="cms-gallery-row__thumb">
+          ${photo.src ? `<img src="${escapeHtml(photo.src)}" alt="" />` : '<span>🖼️</span>'}
+        </div>
+        <div class="cms-gallery-row__fields">
+          <div class="cms-img-input-row">
+            <input type="text" class="gate-input cms-gal-src" placeholder="Photo URL or upload →" value="${escapeHtml(photo.src || '')}" />
+            <label class="btn-upload-inline">
+              <span>Upload</span>
+              <input type="file" class="cms-gal-file" accept="image/*" hidden />
+            </label>
+          </div>
+          <div class="cms-gallery-row__sub">
+            <input type="text" class="gate-input cms-gal-caption" placeholder="Caption (e.g. Floral Altar)" value="${escapeHtml(photo.caption || '')}" />
+            <input type="text" class="gate-input cms-gal-tag" placeholder="Tag (e.g. Reception)" value="${escapeHtml(photo.tag || '')}" />
+          </div>
+        </div>
+        <button type="button" class="btn-table-action btn-gal-remove" title="Remove photo">&times;</button>
+      `;
+
+      const srcInput = row.querySelector('.cms-gal-src');
+      const fileInput = row.querySelector('.cms-gal-file');
+      const thumbBox = row.querySelector('.cms-gallery-row__thumb');
+      const removeBtn = row.querySelector('.btn-gal-remove');
+
+      srcInput?.addEventListener('input', () => {
+        const v = srcInput.value.trim();
+        thumbBox.innerHTML = v ? `<img src="${escapeHtml(v)}" alt="" />` : '<span>🖼️</span>';
+      });
+
+      fileInput?.addEventListener('change', async () => {
+        const f = fileInput.files?.[0];
+        if (!f) return;
+        try {
+          showPortfolioAlert(`Uploading gallery photo "${f.name}"...`, false);
+          const url = await compressAndUploadImage(f);
+          srcInput.value = url;
+          thumbBox.innerHTML = `<img src="${escapeHtml(url)}" alt="" />`;
+          showPortfolioAlert(`✓ Gallery photo uploaded!`, false);
+        } catch (err) {
+          showPortfolioAlert(err.message || 'Photo upload failed', true);
+        } finally {
+          fileInput.value = '';
+        }
+      });
+
+      removeBtn?.addEventListener('click', () => {
+        row.remove();
+      });
+
+      cmsGalleryRows.appendChild(row);
+    }
+
+    btnAddGalleryPhoto?.addEventListener('click', () => addGalleryRow());
+
+    function openPortfolioEditor(item = null) {
+      if (!editorCard || !cmsForm) return;
+      cmsForm.reset();
+      if (cmsGalleryRows) cmsGalleryRows.innerHTML = '';
+
+      if (item) {
+        if (editorTitle) editorTitle.textContent = `Edit: ${item.title}`;
+        if (cmsIdInput) cmsIdInput.value = item.id || '';
+        if (cmsTitleInput) cmsTitleInput.value = item.title || '';
+        if (cmsSubtitleInput) cmsSubtitleInput.value = item.subtitle || '';
+        if (cmsCategoryInput) cmsCategoryInput.value = item.category || 'Gatherings';
+        if (cmsTagInput) cmsTagInput.value = item.tag || '';
+        if (cmsDateLabelInput) cmsDateLabelInput.value = item.event_date_label || '';
+        if (cmsVenueInput) cmsVenueInput.value = item.venue || '';
+        if (cmsSummaryInput) cmsSummaryInput.value = item.summary || '';
+        if (cmsDetailsInput) cmsDetailsInput.value = item.details || '';
+        if (cmsIsUpcomingInput) cmsIsUpcomingInput.checked = Boolean(item.is_upcoming);
+        if (cmsEventEndDateInput) {
+          cmsEventEndDateInput.value = item.event_end_iso ? String(item.event_end_iso).slice(0, 10) : '';
+        }
+        if (cmsShowHomeInput) cmsShowHomeInput.checked = Boolean(item.show_on_home);
+        if (cmsShowPortfolioInput) cmsShowPortfolioInput.checked = Boolean(item.show_in_portfolio);
+        if (cmsLivestreamUrlInput) cmsLivestreamUrlInput.value = item.livestream_url || '';
+        if (cmsLivestreamLabelInput) cmsLivestreamLabelInput.value = item.livestream_label || '';
+        if (cmsSocialUrlInput) cmsSocialUrlInput.value = item.social_url || '';
+        if (cmsSocialLabelInput) cmsSocialLabelInput.value = item.social_label || '';
+        if (cmsCoverImageInput) cmsCoverImageInput.value = item.cover_image || '';
+        if (cmsSecondaryImageInput) cmsSecondaryImageInput.value = item.secondary_image || '';
+        if (cmsDownloadUrlInput) cmsDownloadUrlInput.value = item.download_url || '';
+        if (cmsDetailUrlInput) cmsDetailUrlInput.value = item.detail_url || '';
+
+        const galleryArr = Array.isArray(item.gallery) ? item.gallery : [];
+        galleryArr.forEach((g) => addGalleryRow(g));
+      } else {
+        if (editorTitle) editorTitle.textContent = 'Create New Program / Event';
+        if (cmsIdInput) cmsIdInput.value = '';
+        if (cmsShowPortfolioInput) cmsShowPortfolioInput.checked = true;
+        if (cmsIsUpcomingInput) cmsIsUpcomingInput.checked = false;
+        if (cmsShowHomeInput) cmsShowHomeInput.checked = false;
+      }
+
+      if (cmsExpireWrap) {
+        cmsExpireWrap.style.display = cmsIsUpcomingInput?.checked ? 'block' : 'none';
+      }
+      updateImagePreview(cmsCoverImageInput, cmsCoverPreview);
+      updateImagePreview(cmsSecondaryImageInput, cmsSecondaryPreview);
+
+      editorCard.style.display = 'block';
+      editorCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closePortfolioEditor() {
+      if (editorCard) editorCard.style.display = 'none';
+    }
+
+    btnNewPortfolioItem?.addEventListener('click', () => openPortfolioEditor(null));
+    btnCloseEditor?.addEventListener('click', closePortfolioEditor);
+    btnCancelEditor?.addEventListener('click', closePortfolioEditor);
+
+    async function loadPortfolioItems() {
+      try {
+        const res = await fetch('/api/portfolio', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        portfolioCache = Array.isArray(data.items) ? data.items : [];
+        if (portfolioCountBadge) {
+          portfolioCountBadge.textContent = String(portfolioCache.length);
+        }
+        renderPortfolioList();
+      } catch (err) {
+        console.warn('Could not load portfolio items:', err);
+      }
+    }
+
+    function renderPortfolioList() {
+      if (!portfolioListEl) return;
+
+      const filtered = portfolioCache.filter((item) => {
+        if (cmsFilter === 'upcoming' && !item.is_upcoming) return false;
+        if (cmsFilter === 'home' && !item.show_on_home) return false;
+        if (cmsFilter === 'portfolio' && !item.show_in_portfolio) return false;
+        if (cmsFilter === 'hidden' && (item.show_on_home || item.show_in_portfolio)) return false;
+
+        if (cmsSearchTerm) {
+          const hay = `${item.title} ${item.subtitle || ''} ${item.venue || ''} ${item.tag || ''} ${item.category || ''}`.toLowerCase();
+          if (!hay.includes(cmsSearchTerm)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        portfolioListEl.innerHTML = `
+          <div class="empty-stream-notice">
+            <div class="empty-icon">🎨</div>
+            <p><strong>No Matching Programs Found</strong></p>
+            <span class="empty-sub">Adjust your filter or click "+ Add New Program / Event" above to publish a memorial or showcase.</span>
+          </div>
+        `;
+        return;
+      }
+
+      portfolioListEl.innerHTML = filtered
+        .map((item) => {
+          const thumbSrc = item.cover_image || item.secondary_image || '';
+          const liveViewUrl = item.detail_url || `/portfolio/view?id=${encodeURIComponent(item.id)}`;
+          const isExpired = Boolean(item.is_upcoming && !item.effectively_upcoming);
+          const extraCount = Array.isArray(item.gallery) ? item.gallery.length : 0;
+
+          return `
+            <div class="cms-item-card" data-cms-id="${escapeHtml(item.id)}">
+              <div class="cms-item-main">
+                <div class="cms-item-thumb">
+                  ${thumbSrc ? `<img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(item.title)}" loading="lazy" />` : '<span>🕊️</span>'}
+                </div>
+
+                <div class="cms-item-info">
+                  <div class="cms-item-badges">
+                    <span class="category-badge">${escapeHtml(item.category || 'Gatherings')}</span>
+                    ${
+                      item.effectively_upcoming
+                        ? `<span class="cms-status-pill cms-status-pill--upcoming">● Upcoming Active</span>`
+                        : isExpired
+                        ? `<span class="cms-status-pill cms-status-pill--expired">✓ Date Elapsed (Archived)</span>`
+                        : `<span class="cms-status-pill">Archive</span>`
+                    }
+                    ${item.livestream_url ? `<span class="cms-link-pill">📺 Live Stream</span>` : ''}
+                    ${item.social_url ? `<span class="cms-link-pill">📱 Social Link</span>` : ''}
+                    ${extraCount > 0 ? `<span class="cms-link-pill">🖼️ +${extraCount} Photos</span>` : ''}
+                  </div>
+
+                  <h4>${escapeHtml(item.title)}</h4>
+                  ${item.subtitle || item.tag ? `<p class="cms-item-meta">${escapeHtml([item.subtitle, item.tag].filter(Boolean).join(' · '))}</p>` : ''}
+                  <p class="cms-item-summary">${escapeHtml(item.summary)}</p>
+                </div>
+              </div>
+
+              <div class="cms-item-controls">
+                <div class="cms-quick-toggles">
+                  <label class="cms-mini-toggle" title="Mark this program as Upcoming">
+                    <input type="checkbox" class="cms-inline-toggle" data-field="is_upcoming" data-id="${escapeHtml(item.id)}" ${item.is_upcoming ? 'checked' : ''} />
+                    <span>Upcoming</span>
+                  </label>
+                  <label class="cms-mini-toggle" title="Toggle visibility on the Homepage Stream">
+                    <input type="checkbox" class="cms-inline-toggle" data-field="show_on_home" data-id="${escapeHtml(item.id)}" ${item.show_on_home ? 'checked' : ''} />
+                    <span>Home Stream</span>
+                  </label>
+                  <label class="cms-mini-toggle" title="Toggle visibility in /portfolio">
+                    <input type="checkbox" class="cms-inline-toggle" data-field="show_in_portfolio" data-id="${escapeHtml(item.id)}" ${item.show_in_portfolio ? 'checked' : ''} />
+                    <span>Portfolio</span>
+                  </label>
+                </div>
+
+                <div class="table-actions">
+                  <button type="button" class="btn-table-action btn-cms-edit" data-id="${escapeHtml(item.id)}">Edit / Add Content</button>
+                  <a href="${escapeHtml(liveViewUrl)}" target="_blank" rel="noopener noreferrer" class="btn-table-action">View</a>
+                  <button type="button" class="btn-table-action btn-cms-delete" data-id="${escapeHtml(item.id)}">Delete</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Bind inline visibility toggles
+      portfolioListEl.querySelectorAll('.cms-inline-toggle').forEach((chk) => {
+        chk.addEventListener('change', async (e) => {
+          const target = e.currentTarget;
+          const id = target.getAttribute('data-id');
+          const field = target.getAttribute('data-field');
+          const checked = target.checked;
+
+          try {
+            const res = await fetch('/api/portfolio', {
+              method: 'PATCH',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${getAdminToken()}`,
+              },
+              body: JSON.stringify({ id, [field]: checked ? 1 : 0 }),
+            });
+            const result = await res.json();
+            if (!res.ok || !result.success) {
+              throw new Error(result.error || 'Could not update toggle');
+            }
+            const idx = portfolioCache.findIndex((x) => x.id === id);
+            if (idx !== -1 && result.item) {
+              portfolioCache[idx] = result.item;
+            }
+            renderPortfolioList();
+            showPortfolioAlert(`✓ Updated setting for "${result.item?.title || id}".`, false);
+          } catch (err) {
+            target.checked = !checked;
+            showPortfolioAlert(err.message || 'Failed to update setting', true);
+          }
+        });
+      });
+
+      // Bind Edit buttons
+      portfolioListEl.querySelectorAll('.btn-cms-edit').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const id = e.currentTarget.getAttribute('data-id');
+          const found = portfolioCache.find((x) => x.id === id);
+          if (found) openPortfolioEditor(found);
+        });
+      });
+
+      // Bind Delete buttons
+      portfolioListEl.querySelectorAll('.btn-cms-delete').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          const id = e.currentTarget.getAttribute('data-id');
+          const found = portfolioCache.find((x) => x.id === id);
+          if (!found) return;
+          if (!window.confirm(`Delete "${found.title}" from your website? This cannot be undone.`)) return;
+
+          try {
+            const res = await fetch(`/api/portfolio?id=${encodeURIComponent(id)}`, {
+              method: 'DELETE',
+              headers: {
+                Authorization: `Bearer ${getAdminToken()}`,
+              },
+            });
+            const result = await res.json();
+            if (!res.ok || !result.success) {
+              throw new Error(result.error || 'Delete failed');
+            }
+            portfolioCache = portfolioCache.filter((x) => x.id !== id);
+            if (portfolioCountBadge) portfolioCountBadge.textContent = String(portfolioCache.length);
+            renderPortfolioList();
+            showPortfolioAlert(`✓ Removed "${found.title}".`, false);
+          } catch (err) {
+            showPortfolioAlert(err.message || 'Could not delete item', true);
+          }
+        });
+      });
+    }
+
+    cmsFilterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        cmsFilterPills.forEach((p) => p.classList.remove('is-active'));
+        pill.classList.add('is-active');
+        cmsFilter = pill.getAttribute('data-cms-filter') || 'all';
+        renderPortfolioList();
+      });
+    });
+
+    cmsSearchInput?.addEventListener('input', () => {
+      cmsSearchTerm = cmsSearchInput.value.trim().toLowerCase();
+      renderPortfolioList();
+    });
+
+    cmsForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const existingId = cmsIdInput?.value.trim() || '';
+      const isEdit = Boolean(existingId);
+
+      const gallery = [];
+      cmsGalleryRows?.querySelectorAll('.cms-gallery-row').forEach((row) => {
+        const src = row.querySelector('.cms-gal-src')?.value.trim();
+        const caption = row.querySelector('.cms-gal-caption')?.value.trim() || '';
+        const tag = row.querySelector('.cms-gal-tag')?.value.trim() || '';
+        if (src) {
+          gallery.push({ src, caption, tag });
+        }
+      });
+
+      const endDateStr = cmsEventEndDateInput?.value.trim() || '';
+      const eventEndIso = endDateStr ? `${endDateStr}T23:59:59Z` : '';
+
+      const payload = {
+        id: existingId || undefined,
+        title: cmsTitleInput?.value.trim(),
+        subtitle: cmsSubtitleInput?.value.trim(),
+        category: cmsCategoryInput?.value,
+        tag: cmsTagInput?.value.trim(),
+        event_date_label: cmsDateLabelInput?.value.trim(),
+        venue: cmsVenueInput?.value.trim(),
+        summary: cmsSummaryInput?.value.trim(),
+        details: cmsDetailsInput?.value.trim(),
+        is_upcoming: cmsIsUpcomingInput?.checked ? 1 : 0,
+        event_end_iso: eventEndIso,
+        show_on_home: cmsShowHomeInput?.checked ? 1 : 0,
+        show_in_portfolio: cmsShowPortfolioInput?.checked ? 1 : 0,
+        livestream_url: cmsLivestreamUrlInput?.value.trim(),
+        livestream_label: cmsLivestreamLabelInput?.value.trim(),
+        social_url: cmsSocialUrlInput?.value.trim(),
+        social_label: cmsSocialLabelInput?.value.trim(),
+        cover_image: cmsCoverImageInput?.value.trim(),
+        secondary_image: cmsSecondaryImageInput?.value.trim(),
+        download_url: cmsDownloadUrlInput?.value.trim(),
+        detail_url: cmsDetailUrlInput?.value.trim(),
+        gallery,
+      };
+
+      if (btnSavePortfolio) btnSavePortfolio.disabled = true;
+      if (cmsSaveSpinner) cmsSaveSpinner.style.display = 'inline-block';
+
+      try {
+        const res = await fetch('/api/portfolio', {
+          method: isEdit ? 'PUT' : 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${getAdminToken()}`,
+          },
+          body: JSON.stringify(payload),
+        });
+        const result = await res.json();
+        if (!res.ok || !result.success) {
+          throw new Error(result.error || 'Failed to save program');
+        }
+
+        await loadPortfolioItems();
+        closePortfolioEditor();
+        showPortfolioAlert(
+          isEdit
+            ? `✓ Saved changes to "${result.item?.title || 'program'}"!`
+            : `✓ Published new program "${result.item?.title}"!`,
+          false
+        );
+      } catch (err) {
+        showPortfolioAlert(err.message || 'Could not save program', true);
+      } finally {
+        if (btnSavePortfolio) btnSavePortfolio.disabled = false;
+        if (cmsSaveSpinner) cmsSaveSpinner.style.display = 'none';
+      }
+    });
+
+    // -------------------------------------------------------------------------
     // Dashboard Tabs Navigation & Sidebar Integration
     // -------------------------------------------------------------------------
     const tabs = document.querySelectorAll('.dash-tab');
     const panels = {
       analytics: document.getElementById('panel-analytics'),
+      portfolio: document.getElementById('panel-portfolio'),
       content: document.getElementById('panel-content'),
       diaspora: document.getElementById('panel-diaspora'),
     };
 
     const breadcrumbTitles = {
       analytics: 'Analytics & Performance',
+      portfolio: 'Portfolio, Events & Home Stream',
       content: 'Keepsake Resources (R2)',
       diaspora: 'Diaspora Reach & Searches',
     };
@@ -1351,6 +2164,10 @@ import Footer from '../components/Footer.astro';
         breadcrumbTitle.textContent = breadcrumbTitles[targetKey];
       }
 
+      if (targetKey === 'portfolio') {
+        loadPortfolioItems();
+      }
+
       // Auto-close sidebar on mobile
       closeSidebar();
     }
@@ -1363,6 +2180,11 @@ import Footer from '../components/Footer.astro';
     });
 
     // Sidebar Quick Action Buttons
+    sidebarNewProgramBtn?.addEventListener('click', () => {
+      switchTab('portfolio');
+      openPortfolioEditor(null);
+    });
+
     sidebarUploadQuickBtn?.addEventListener('click', () => {
       switchTab('content');
       document.querySelector('.upload-workflow-card')?.scrollIntoView({ behavior: 'smooth' });
@@ -2781,5 +3603,439 @@ import Footer from '../components/Footer.astro';
     .panel-header h2 {
       font-size: 1.6rem;
     }
+  }
+
+  /* ==========================================================================
+     Portfolio & Events CRUD Manager Styles
+     ========================================================================== */
+  .cms-editor-card {
+    background: var(--color-white);
+    border: 1.5px solid var(--color-peach);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 12px 36px rgba(44, 36, 22, 0.08);
+  }
+
+  .cms-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-line);
+    margin-bottom: 1.35rem;
+    gap: 1rem;
+  }
+
+  .cms-editor-header h3 {
+    font-size: 1.45rem;
+    color: var(--color-charcoal);
+    margin: 0.25rem 0 0;
+  }
+
+  .cms-section-box {
+    background: #fdfaf6;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .cms-subhead {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-charcoal);
+    margin: 0 0 0.85rem;
+  }
+
+  .cms-toggle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .cms-switch-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .cms-switch-card:hover {
+    border-color: var(--color-peach);
+  }
+
+  .cms-switch-card input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--color-peach-deep);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .cms-switch-copy strong {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--color-charcoal);
+  }
+
+  .cms-switch-copy span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--color-muted);
+    margin-top: 2px;
+  }
+
+  .cms-expire-row {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--color-line);
+  }
+
+  .cms-helper-text {
+    font-size: 0.74rem;
+    color: var(--color-muted);
+    margin-top: 0.35rem;
+  }
+
+  .cms-helper-inline {
+    font-size: 0.74rem;
+    color: var(--color-muted);
+    margin-left: 0.5rem;
+    font-weight: 400;
+  }
+
+  .cms-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 780px) {
+    .cms-form-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .cms-img-input-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+
+  .cms-img-input-row .gate-input {
+    flex: 1;
+  }
+
+  .btn-upload-inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-charcoal);
+    color: #fff;
+    padding: 0 1rem;
+    border-radius: 7px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    margin-bottom: 0 !important;
+    text-transform: none !important;
+    letter-spacing: 0.03em !important;
+    transition: background 0.2s;
+  }
+
+  .btn-upload-inline:hover {
+    background: var(--color-peach-deep);
+  }
+
+  .cms-img-preview {
+    margin-top: 0.65rem;
+    border: 1px solid var(--color-line);
+    border-radius: 7px;
+    padding: 0.4rem;
+    background: var(--color-white);
+    max-width: 180px;
+  }
+
+  .cms-img-preview img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .cms-gallery-builder {
+    margin-top: 1.25rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .cms-gallery-builder__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .cms-gallery-rows {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .cms-gallery-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    padding: 0.75rem;
+  }
+
+  .cms-gallery-row__thumb {
+    width: 58px;
+    height: 58px;
+    border-radius: 6px;
+    background: var(--color-soft);
+    border: 1px solid var(--color-line);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .cms-gallery-row__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cms-gallery-row__fields {
+    flex: 1;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .cms-gallery-row__sub {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .cms-editor-actions {
+    display: flex;
+    gap: 0.85rem;
+    align-items: center;
+    margin-top: 1.25rem;
+  }
+
+  /* Toolbar & Filter Pills */
+  .cms-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cms-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .cms-filter-pill {
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    color: var(--color-wood);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .cms-filter-pill:hover {
+    border-color: var(--color-peach);
+  }
+
+  .cms-filter-pill.is-active {
+    background: var(--color-charcoal);
+    border-color: var(--color-charcoal);
+    color: #fff;
+  }
+
+  .cms-search-box {
+    max-width: 290px;
+    padding: 0.55rem 0.9rem !important;
+    font-size: 0.85rem !important;
+    background: var(--color-white) !important;
+  }
+
+  /* Portfolio List Cards */
+  .cms-items-list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .cms-item-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: 0 4px 14px rgba(44, 36, 22, 0.03);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .cms-item-card:hover {
+    border-color: var(--color-peach);
+    box-shadow: 0 8px 22px rgba(44, 36, 22, 0.06);
+  }
+
+  .cms-item-main {
+    display: flex;
+    gap: 1.15rem;
+    align-items: flex-start;
+  }
+
+  .cms-item-thumb {
+    width: 86px;
+    height: 86px;
+    border-radius: 8px;
+    background: var(--color-soft);
+    border: 1px solid var(--color-line);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 1.6rem;
+  }
+
+  .cms-item-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cms-item-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cms-item-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .cms-status-pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--color-soft);
+    color: var(--color-muted);
+  }
+
+  .cms-status-pill--upcoming {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+
+  .cms-status-pill--expired {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+
+  .cms-link-pill {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #fdf6ef;
+    color: var(--color-peach-deep);
+    border: 1px solid var(--color-blush);
+  }
+
+  .cms-item-info h4 {
+    font-size: 1.15rem;
+    color: var(--color-charcoal);
+    margin: 0 0 0.2rem;
+  }
+
+  .cms-item-meta {
+    font-size: 0.76rem;
+    color: var(--color-peach-deep);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  .cms-item-summary {
+    font-size: 0.84rem;
+    color: var(--color-muted);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .cms-item-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .cms-quick-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .cms-mini-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--color-ivory);
+    border: 1px solid var(--color-line);
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-charcoal);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .cms-mini-toggle input[type='checkbox'] {
+    accent-color: var(--color-peach-deep);
+    cursor: pointer;
+  }
+
+  .btn-cms-delete:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: #fff;
   }
 </style>

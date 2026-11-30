@@ -5,6 +5,7 @@ import SEO from '../components/SEO.astro';
 import SearchModal from '../components/SearchModal.astro';
 import DownloadModal from '../components/DownloadModal.astro';
 import Analytics from '../components/Analytics.astro';
+import { REGINA_EVENT_END_ISO } from '../data/upcomingEvent';
 
 interface Props {
   title?: string;
@@ -35,6 +36,11 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#2c2416" />
+    <script is:inline define:vars={{ reginaEventEndIso: REGINA_EVENT_END_ISO }}>
+      if (Date.now() > Date.parse(reginaEventEndIso)) {
+        document.documentElement.classList.add('regina-event-past');
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

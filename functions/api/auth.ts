@@ -1,22 +1,19 @@
 // Cloudflare Pages Function: /api/auth
 // Edge verification endpoint supporting signed token verification
 
+import { createSignedToken, getExpectedHash } from './_authHelper';
+
 export async function onRequestPost(context: any) {
   try {
     const { passkeyHash, rawPasskey } = await context.request.json();
+    const EXPECTED_HASH = getExpectedHash(context.env);
 
-    // Passkey: "William123" with salt "quills_salt_2026"
-    // sha256("quills_salt_2026:William123")
-    const EXPECTED_HASH =
-      context.env?.ADMIN_PASSKEY_HASH ||
-      'a1dafc42b311330ed7b4ec9312714430d4ce694a2821422a058d7bcb541fccc2';
-
-    const isValidHash = passkeyHash && passkeyHash.toLowerCase() === EXPECTED_HASH.toLowerCase();
+    const isValidHash = passkeyHash && passkeyHash.toLowerCase() === EXPECTED_HASH;
     const isDirectMatch = rawPasskey && rawPasskey === 'William123';
 
     if (isValidHash || isDirectMatch) {
-      const sessionToken = crypto.randomUUID();
       const expiresAt = Date.now() + 1000 * 60 * 60 * 12; // 12-hour active session
+      const sessionToken = await createSignedToken(context.env, expiresAt);
 
       return new Response(
         JSON.stringify({

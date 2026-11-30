@@ -3,10 +3,58 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PageHero from '../components/PageHero.astro';
+import { isReginaEventPast } from '../data/upcomingEvent';
 
-const categories = ['All', 'Gatherings', 'Décor & Floral', 'Brochures & Print'];
+const isPastAtBuild = isReginaEventPast();
 
-const projects = [
+const categories = isPastAtBuild
+  ? ['All', 'Gatherings', 'Décor & Floral', 'Brochures & Print']
+  : ['All', 'Upcoming', 'Gatherings', 'Décor & Floral', 'Brochures & Print'];
+
+interface ProjectItem {
+  category: string;
+  categories?: string[];
+  title: string;
+  pastTitle?: string;
+  text: string;
+  pastText?: string;
+  image: string;
+  tag: string;
+  href?: string;
+  ctaText?: string;
+  pastCtaText?: string;
+  actionBadge?: string;
+  pastActionBadge?: string;
+  isUpcoming?: boolean;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  downloadHref?: string;
+  downloadLabel?: string;
+  readMoreHref?: string;
+}
+
+const projects: ProjectItem[] = [
+  {
+    category: isPastAtBuild ? 'Gatherings' : 'Upcoming',
+    categories: isPastAtBuild ? ['Gatherings'] : ['Upcoming', 'Gatherings'],
+    title: isPastAtBuild
+      ? 'Memorial Service of the Late Mrs. Regina Evelyn Naana Adu-Asare (Adwoa Amissah)'
+      : 'Upcoming Memorial & Live Stream · Mrs. Regina Evelyn Naana Adu-Asare (Adwoa Amissah)',
+    pastTitle: 'Memorial Service of the Late Mrs. Regina Evelyn Naana Adu-Asare (Adwoa Amissah)',
+    text: isPastAtBuild
+      ? 'Solemn Laying-in-State, Burial Service, and Final Funeral Rites held on Saturday 12th December 2026 at V138 Honey Crisp Street, Amrahia-Otinibi, followed by Thanksgiving Service on Sunday 13th December 2026 at The Church in Accra, Achimota, with diaspora live stream coverage.'
+      : 'Solemn Laying-in-State, Burial Service, and Final Funeral Rites on Saturday 12th December 2026 at V138 Honey Crisp Street, Amrahia-Otinibi, followed by Thanksgiving Service on Sunday 13th December 2026 at The Church in Accra, Achimota. Live stream broadcast available worldwide.',
+    pastText:
+      'Solemn Laying-in-State, Burial Service, and Final Funeral Rites held on Saturday 12th December 2026 at V138 Honey Crisp Street, Amrahia-Otinibi, followed by Thanksgiving Service on Sunday 13th December 2026 at The Church in Accra, Achimota, with diaspora live stream coverage.',
+    image: '/images/portfolio/regina-evelyn-naana-adu-asare/02-funeral-invitation-arrangements.jpg',
+    tag: '12–13 Dec 2026 · Amrahia-Otinibi & Achimota',
+    href: '/portfolio/regina-evelyn-naana-adu-asare',
+    ctaText: isPastAtBuild ? 'Open Memorial Gallery & Retrospective' : 'View Arrangements & Live Stream Info',
+    pastCtaText: 'Open Memorial Gallery & Retrospective',
+    actionBadge: isPastAtBuild ? 'View Gallery' : 'Upcoming · Live Stream',
+    pastActionBadge: 'View Gallery',
+    isUpcoming: !isPastAtBuild,
+  },
   {
     category: 'Gatherings',
     title: 'Funeral Service of the Late William Dowridge Adu-Asare Snr (Kwame Adu)',
@@ -77,8 +125,10 @@ const testimonials = [
   <main>
     <PageHero
       script="Portfolio"
-      title="Past gatherings, held with care"
-      subtitle="A selection of atmospheres, details, and stories — shared with respect for the families we serve."
+      title={isPastAtBuild ? 'Past gatherings, held with care' : 'Upcoming & past gatherings, held with care'}
+      subtitle={isPastAtBuild
+        ? 'A selection of atmospheres, details, and stories — shared with respect for the families we serve.'
+        : 'Upcoming memorials with live broadcast access, alongside past atmospheres, details, and stories — shared with respect for the families we serve.'}
       image="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1800&q=70"
     />
 
@@ -93,7 +143,7 @@ const testimonials = [
           categories.map((cat, idx) => (
             <button
               type="button"
-              class:list={['filter-btn', idx === 0 && 'is-active']}
+              class:list={['filter-btn', idx === 0 && 'is-active', cat === 'Upcoming' && 'regina-upcoming-only']}
               data-filter={cat}
               role="tab"
               aria-selected={idx === 0 ? 'true' : 'false'}
@@ -109,18 +159,28 @@ const testimonials = [
           projects.map((item) => {
             const isLink = Boolean(item.href);
             const CardTag = isLink ? 'a' : 'article';
+            const itemCats = item.categories ? item.categories.join(',') : item.category;
             return (
               <CardTag
                 href={item.href}
-                class:list={['gallery-item', isLink && 'gallery-item--link']}
+                class:list={['gallery-item', isLink && 'gallery-item--link', item.isUpcoming && 'gallery-item--upcoming']}
                 data-category={item.category}
+                data-categories={itemCats}
               >
                 <div class="gallery-item__image-wrap">
                   <img src={item.image} alt={item.title} width="800" height="600" loading="lazy" />
                   <span class="gallery-item__tag">{item.tag}</span>
                   {isLink && (
-                    <span class="gallery-item__action-badge">
-                      <span>{item.actionBadge || 'View Gallery'}</span>
+                    <span class:list={['gallery-item__action-badge', item.isUpcoming && 'gallery-item__action-badge--live']}>
+                      {item.isUpcoming && <span class="live-pulse-dot regina-upcoming-only" aria-hidden="true"></span>}
+                      {item.pastActionBadge ? (
+                        <>
+                          <span class="regina-upcoming-only">{item.actionBadge || 'View Gallery'}</span>
+                          <span class="regina-past-only regina-past-only--inline-text">{item.pastActionBadge}</span>
+                        </>
+                      ) : (
+                        <span>{item.actionBadge || 'View Gallery'}</span>
+                      )}
                       <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13" aria-hidden="true">
                         <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
                       </svg>
@@ -133,11 +193,32 @@ const testimonials = [
                   )}
                 </div>
                 <div class="gallery-item__body">
-                  <h2>{item.title}</h2>
-                  <p>{item.text}</p>
+                  {item.pastTitle ? (
+                    <h2>
+                      <span class="regina-upcoming-only">{item.title}</span>
+                      <span class="regina-past-only regina-past-only--inline-text">{item.pastTitle}</span>
+                    </h2>
+                  ) : (
+                    <h2>{item.title}</h2>
+                  )}
+                  {item.pastText ? (
+                    <p>
+                      <span class="regina-upcoming-only">{item.text}</span>
+                      <span class="regina-past-only regina-past-only--inline-text">{item.pastText}</span>
+                    </p>
+                  ) : (
+                    <p>{item.text}</p>
+                  )}
                   {isLink && (
                     <span class="gallery-item__cta-link">
-                      {item.ctaText || 'Open Memorial Gallery & Retrospective'} &rarr;
+                      {item.pastCtaText ? (
+                        <>
+                          <span class="regina-upcoming-only">{item.ctaText || 'Open Memorial Gallery & Retrospective'} &rarr;</span>
+                          <span class="regina-past-only regina-past-only--inline-text">{item.pastCtaText} &rarr;</span>
+                        </>
+                      ) : (
+                        <>{item.ctaText || 'Open Memorial Gallery & Retrospective'} &rarr;</>
+                      )}
                     </span>
                   )}
                   {item.downloadHref && (
@@ -278,7 +359,45 @@ const testimonials = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center top;
     transition: transform 0.6s var(--ease);
+  }
+
+  .gallery-item--upcoming {
+    border-top: 3px solid #a8422b;
+  }
+
+  :global(html.regina-event-past) .gallery-item--upcoming {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .gallery-item__action-badge--live {
+    background: rgba(168, 66, 43, 0.94);
+    font-weight: 600;
+  }
+
+  :global(html.regina-event-past) .gallery-item__action-badge--live {
+    background: rgba(201, 168, 146, 0.95);
+    font-weight: 500;
+  }
+
+  :global(html.regina-event-past) .gallery-item--upcoming:hover .gallery-item__action-badge--live {
+    background: var(--color-charcoal);
+  }
+
+  .live-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffd5b5;
+    display: inline-block;
+    animation: liveDotPulse 1.8s infinite;
+  }
+
+  @keyframes liveDotPulse {
+    0% { transform: scale(0.9); opacity: 0.8; }
+    50% { transform: scale(1.25); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0.8; }
   }
 
   .gallery-item:hover .gallery-item__image-wrap img {
@@ -510,6 +629,20 @@ const testimonials = [
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
   const galleryItems = document.querySelectorAll<HTMLElement>('.gallery-item');
 
+  if (document.documentElement.classList.contains('regina-event-past')) {
+    const heroTitle = document.querySelector('.page-hero h1');
+    const heroSub = document.querySelector('.page-hero__content p:not(.page-hero__script)');
+    if (heroTitle) heroTitle.textContent = 'Past gatherings, held with care';
+    if (heroSub) {
+      heroSub.textContent = 'A selection of atmospheres, details, and stories — shared with respect for the families we serve.';
+    }
+    const upcomingCard = document.querySelector<HTMLElement>('.gallery-item--upcoming');
+    if (upcomingCard) {
+      upcomingCard.setAttribute('data-categories', 'Gatherings');
+      upcomingCard.setAttribute('data-category', 'Gatherings');
+    }
+  }
+
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const selected = btn.dataset.filter;
@@ -521,8 +654,8 @@ const testimonials = [
       btn.setAttribute('aria-selected', 'true');
 
       galleryItems.forEach((item) => {
-        const itemCat = item.dataset.category;
-        if (selected === 'All' || itemCat === selected) {
+        const cats = (item.dataset.categories || item.dataset.category || '').split(',');
+        if (selected === 'All' || (selected && cats.includes(selected))) {
           item.classList.remove('is-hidden');
         } else {
           item.classList.add('is-hidden');

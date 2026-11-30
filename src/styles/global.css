@@ -308,3 +308,29 @@ ul {
     transform: none;
   }
 }
+
+/* Automatic post-event state transitions (toggled synchronously in BaseLayout <head>) */
+.regina-past-only {
+  display: none !important;
+}
+
+html.regina-event-past .regina-upcoming-only {
+  display: none !important;
+}
+
+html.regina-event-past .regina-past-only {
+  display: block !important;
+}
+
+html.regina-event-past .regina-past-only--inline {
+  display: inline-flex !important;
+}
+
+html.regina-event-past .regina-past-only--inline-text {
+  display: inline !important;
+}
+
+html.regina-event-past .upcoming-event:not(.has-live-home-items),
+html.regina-event-past .hero__announcement:not(.has-live-home-items) {
+  display: none !important;
+}

@@ -1,4 +1,8 @@
 ---
+import { isReginaEventPast } from '../data/upcomingEvent';
+
+const isUpcomingActive = !isReginaEventPast();
+
 const heroSlides = [
   {
     image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=75',
@@ -51,6 +55,16 @@ const heroSlides = [
   </div>
 
   <div class="hero__content">
+    <a
+      id="hero-home-announcement"
+      class="hero__announcement"
+      href="#upcoming-livestream"
+      style={!isUpcomingActive ? 'display: none;' : undefined}
+    >
+      <span class="hero__live-dot" aria-hidden="true"></span>
+      <span id="hero-home-announcement-text">Upcoming Memorial · Dec 12–13 · Live Stream Available</span>
+      <span aria-hidden="true">&darr;</span>
+    </a>
     <p class="hero__script script" data-hero-title>Remembrance</p>
     <p class="hero__sub" data-hero-sub>
       Dignified funeral coordination &amp; literary care for Ghanaian families
@@ -154,6 +168,41 @@ const heroSlides = [
     text-align: center;
     padding: 7rem 1.25rem 5.5rem;
     max-width: 52rem;
+  }
+
+  .hero__announcement {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: rgba(26, 22, 18, 0.58);
+    border: 1px solid rgba(232, 213, 196, 0.45);
+    backdrop-filter: blur(8px);
+    color: #faf8f5;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.05rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+    transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+    animation: hero-fade-up 1s var(--ease) both;
+  }
+
+  .hero__announcement:hover {
+    background: rgba(168, 66, 43, 0.85);
+    border-color: rgba(255, 213, 181, 0.7);
+    transform: translateY(-2px);
+  }
+
+  .hero__live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff6b4a;
+    box-shadow: 0 0 8px #ff6b4a;
+    flex-shrink: 0;
   }
 
   .hero__script {
