@@ -56,7 +56,7 @@ export async function onRequestGet(context: any) {
     }
 
     const bytes = base64ToUint8Array(base64Data);
-    return new Response(bytes.buffer, {
+    return new Response(bytes.buffer as ArrayBuffer, {
       status: 200,
       headers: {
         'Content-Type': mimeType || 'image/jpeg',
