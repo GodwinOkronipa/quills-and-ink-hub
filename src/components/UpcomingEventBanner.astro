@@ -328,18 +328,18 @@ const whatsappStreamMsg = encodeURIComponent(
   })();
 </script>
 
-<style>
+<style is:global>
   .upcoming-event {
     background: var(--color-ivory);
     padding: 4.5rem 0 4.5rem;
   }
 
-  .home-stream-list {
+  .upcoming-event .home-stream-list {
     display: grid;
     gap: 2.5rem;
   }
 
-  .upcoming-card {
+  .upcoming-event .upcoming-card {
     background: var(--color-white);
     border: 1px solid var(--color-line);
     border-top: 4px solid #a8422b;
@@ -349,7 +349,7 @@ const whatsappStreamMsg = encodeURIComponent(
     display: grid;
   }
 
-  .upcoming-card__media {
+  .upcoming-event .upcoming-card__media {
     background: #f5efe8;
     border-bottom: 1px solid var(--color-line);
     padding: 1.5rem;
@@ -358,13 +358,13 @@ const whatsappStreamMsg = encodeURIComponent(
     gap: 1rem;
   }
 
-  .poster-tabs {
+  .upcoming-event .poster-tabs {
     display: flex;
     gap: 0.5rem;
     justify-content: center;
   }
 
-  .poster-tab {
+  .upcoming-event .poster-tab {
     background: var(--color-white);
     border: 1px solid var(--color-line);
     color: var(--color-wood);
@@ -378,17 +378,17 @@ const whatsappStreamMsg = encodeURIComponent(
     transition: all 0.2s var(--ease);
   }
 
-  .poster-tab:hover {
+  .upcoming-event .poster-tab:hover {
     border-color: var(--color-peach-deep);
   }
 
-  .poster-tab.is-active {
+  .upcoming-event .poster-tab.is-active {
     background: var(--color-charcoal);
     color: var(--color-white);
     border-color: var(--color-charcoal);
   }
 
-  .poster-frame {
+  .upcoming-event .poster-frame {
     position: relative;
     display: grid;
     place-items: center;
@@ -400,7 +400,7 @@ const whatsappStreamMsg = encodeURIComponent(
     overflow: hidden;
   }
 
-  .poster-img {
+  .upcoming-event .poster-img {
     display: none;
     width: 100%;
     max-height: 490px;
@@ -408,15 +408,15 @@ const whatsappStreamMsg = encodeURIComponent(
     transition: transform 0.5s var(--ease);
   }
 
-  .poster-img.is-active {
+  .upcoming-event .poster-img.is-active {
     display: block;
   }
 
-  .poster-frame:hover .poster-img {
+  .upcoming-event .poster-frame:hover .poster-img {
     transform: scale(1.02);
   }
 
-  .poster-frame__hint {
+  .upcoming-event .poster-frame__hint {
     position: absolute;
     bottom: 0.85rem;
     right: 0.85rem;
@@ -430,21 +430,21 @@ const whatsappStreamMsg = encodeURIComponent(
     border-radius: 999px;
   }
 
-  .upcoming-card__body {
+  .upcoming-event .upcoming-card__body {
     padding: 2.25rem 1.75rem 2.5rem;
     display: grid;
     gap: 0.9rem;
     align-content: center;
   }
 
-  .upcoming-badges {
+  .upcoming-event .upcoming-badges {
     display: flex;
     flex-wrap: wrap;
     gap: 0.55rem;
     align-items: center;
   }
 
-  .live-badge {
+  .upcoming-event .live-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -459,7 +459,7 @@ const whatsappStreamMsg = encodeURIComponent(
     border-radius: 999px;
   }
 
-  .live-badge__dot {
+  .upcoming-event .live-badge__dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -473,7 +473,7 @@ const whatsappStreamMsg = encodeURIComponent(
     100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
   }
 
-  .date-pill {
+  .upcoming-event .date-pill {
     background: var(--color-soft);
     border: 1px solid var(--color-line);
     color: var(--color-wood);
@@ -485,33 +485,33 @@ const whatsappStreamMsg = encodeURIComponent(
     border-radius: 999px;
   }
 
-  .upcoming-card__body .eyebrow {
+  .upcoming-event .upcoming-card__body .eyebrow {
     color: var(--color-peach-deep);
     font-weight: 600;
     margin-top: 0.25rem;
   }
 
-  .upcoming-card__body h2 {
+  .upcoming-event .upcoming-card__body h2 {
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     color: var(--color-charcoal);
     line-height: 1.15;
   }
 
-  .upcoming-alias {
+  .upcoming-event .upcoming-alias {
     font-family: var(--font-serif);
     font-size: 1.15rem;
     color: var(--color-muted);
     margin-top: -0.35rem;
   }
 
-  .home-stream-summary {
+  .upcoming-event .home-stream-summary {
     font-family: var(--font-serif);
     font-size: 1.08rem;
     line-height: 1.7;
     color: var(--color-wood);
   }
 
-  .livestream-callout {
+  .upcoming-event .livestream-callout {
     background: #221c16;
     color: #faf8f5;
     border-left: 4px solid var(--color-peach);
@@ -520,7 +520,7 @@ const whatsappStreamMsg = encodeURIComponent(
     margin: 0.4rem 0;
   }
 
-  .livestream-callout__head {
+  .upcoming-event .livestream-callout__head {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -531,13 +531,13 @@ const whatsappStreamMsg = encodeURIComponent(
     margin-bottom: 0.35rem;
   }
 
-  .livestream-callout p {
+  .upcoming-event .livestream-callout p {
     font-size: 0.94rem;
     line-height: 1.6;
     color: rgba(250, 248, 245, 0.9);
   }
 
-  .arrangements-list {
+  .upcoming-event .arrangements-list {
     display: grid;
     gap: 0.75rem;
     padding: 0.6rem 0;
@@ -545,7 +545,7 @@ const whatsappStreamMsg = encodeURIComponent(
     border-bottom: 1px solid var(--color-line);
   }
 
-  .arrangements-list li {
+  .upcoming-event .arrangements-list li {
     display: grid;
     gap: 0.15rem;
     font-size: 0.92rem;
@@ -553,7 +553,7 @@ const whatsappStreamMsg = encodeURIComponent(
     line-height: 1.5;
   }
 
-  .arr-date {
+  .upcoming-event .arr-date {
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -561,14 +561,14 @@ const whatsappStreamMsg = encodeURIComponent(
     color: var(--color-peach-deep);
   }
 
-  .upcoming-actions {
+  .upcoming-event .upcoming-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 0.45rem;
   }
 
-  .upcoming-actions .btn {
+  .upcoming-event .upcoming-actions .btn {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -579,18 +579,18 @@ const whatsappStreamMsg = encodeURIComponent(
       padding: 5.5rem 0 5.5rem;
     }
 
-    .upcoming-card {
+    .upcoming-event .upcoming-card {
       grid-template-columns: 0.95fr 1.15fr;
     }
 
-    .upcoming-card__media {
+    .upcoming-event .upcoming-card__media {
       border-bottom: none;
       border-right: 1px solid var(--color-line);
       padding: 2rem;
       justify-content: center;
     }
 
-    .upcoming-card__body {
+    .upcoming-event .upcoming-card__body {
       padding: 3rem 3rem;
     }
   }

@@ -122,7 +122,7 @@ const testimonials = [
   description="A visual and narrative gallery of memorial services coordinated with dignity and attention to detail."
 >
   <Header />
-  <main>
+  <main class="portfolio-page">
     <PageHero
       script="Portfolio"
       title={isPastAtBuild ? 'Past gatherings, held with care' : 'Upcoming & past gatherings, held with care'}
@@ -279,22 +279,22 @@ const testimonials = [
   <Footer />
 </BaseLayout>
 
-<style>
-  .gallery {
+<style is:global>
+  .portfolio-page .gallery {
     padding: 4.5rem 0 5.5rem;
   }
 
-  .gallery__header {
+  .portfolio-page .gallery__header {
     margin-bottom: 2rem;
   }
 
-  .gallery__header h2 {
+  .portfolio-page .gallery__header h2 {
     font-size: clamp(2rem, 3.5vw, 2.75rem);
     color: var(--color-charcoal);
     margin-top: 0.4rem;
   }
 
-  .filter-bar {
+  .portfolio-page .filter-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem;
@@ -303,7 +303,7 @@ const testimonials = [
     border-bottom: 1px solid var(--color-line);
   }
 
-  .filter-btn {
+  .portfolio-page .filter-btn {
     background: transparent;
     border: 1px solid var(--color-line);
     padding: 0.5rem 1.15rem;
@@ -317,22 +317,22 @@ const testimonials = [
     transition: all 0.25s var(--ease);
   }
 
-  .filter-btn:hover {
+  .portfolio-page .filter-btn:hover {
     border-color: var(--color-peach);
   }
 
-  .filter-btn.is-active {
+  .portfolio-page .filter-btn.is-active {
     background: var(--color-charcoal);
     color: var(--color-white);
     border-color: var(--color-charcoal);
   }
 
-  .gallery__grid {
+  .portfolio-page .gallery__grid {
     display: grid;
     gap: 1.75rem;
   }
 
-  .gallery-item {
+  .portfolio-page .gallery-item {
     background: var(--color-white);
     border: 1px solid var(--color-line);
     overflow: hidden;
@@ -340,22 +340,22 @@ const testimonials = [
     transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
   }
 
-  .gallery-item.is-hidden {
+  .portfolio-page .gallery-item.is-hidden {
     display: none;
   }
 
-  .gallery-item:hover {
+  .portfolio-page .gallery-item:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-soft);
   }
 
-  .gallery-item__image-wrap {
+  .portfolio-page .gallery-item__image-wrap {
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
   }
 
-  .gallery-item__image-wrap img {
+  .portfolio-page .gallery-item__image-wrap img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -363,29 +363,29 @@ const testimonials = [
     transition: transform 0.6s var(--ease);
   }
 
-  .gallery-item--upcoming {
+  .portfolio-page .gallery-item--upcoming {
     border-top: 3px solid #a8422b;
   }
 
-  :global(html.regina-event-past) .gallery-item--upcoming {
+  html.regina-event-past .portfolio-page .gallery-item--upcoming:not(.gallery-item--live-cms) {
     border-top: 1px solid var(--color-line);
   }
 
-  .gallery-item__action-badge--live {
+  .portfolio-page .gallery-item__action-badge--live {
     background: rgba(168, 66, 43, 0.94);
     font-weight: 600;
   }
 
-  :global(html.regina-event-past) .gallery-item__action-badge--live {
+  html.regina-event-past .portfolio-page .gallery-item__action-badge--live:not(.gallery-item__action-badge--live-cms) {
     background: rgba(201, 168, 146, 0.95);
     font-weight: 500;
   }
 
-  :global(html.regina-event-past) .gallery-item--upcoming:hover .gallery-item__action-badge--live {
+  html.regina-event-past .portfolio-page .gallery-item--upcoming:hover .gallery-item__action-badge--live:not(.gallery-item__action-badge--live-cms) {
     background: var(--color-charcoal);
   }
 
-  .live-pulse-dot {
+  .portfolio-page .live-pulse-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -400,11 +400,11 @@ const testimonials = [
     100% { transform: scale(0.9); opacity: 0.8; }
   }
 
-  .gallery-item:hover .gallery-item__image-wrap img {
+  .portfolio-page .gallery-item:hover .gallery-item__image-wrap img {
     transform: scale(1.04);
   }
 
-  .gallery-item__tag {
+  .portfolio-page .gallery-item__tag {
     position: absolute;
     bottom: 0.85rem;
     left: 0.85rem;
@@ -418,30 +418,31 @@ const testimonials = [
     border-radius: 4px;
   }
 
-  .gallery-item__body {
+  .portfolio-page .gallery-item__body {
     padding: 1.5rem 1.35rem 1.75rem;
     display: grid;
     gap: 0.45rem;
+    align-content: start;
   }
 
-  .gallery-item__body h2 {
+  .portfolio-page .gallery-item__body h2 {
     font-size: 1.45rem;
     color: var(--color-charcoal);
   }
 
-  .gallery-item__body p {
+  .portfolio-page .gallery-item__body p {
     font-family: var(--font-serif);
     color: var(--color-muted);
     font-size: 1.02rem;
     line-height: 1.6;
   }
 
-  .gallery-item--link {
+  .portfolio-page .gallery-item--link {
     text-decoration: none;
     color: inherit;
   }
 
-  .gallery-item__action-badge {
+  .portfolio-page .gallery-item__action-badge {
     position: absolute;
     top: 0.85rem;
     right: 0.85rem;
@@ -461,12 +462,12 @@ const testimonials = [
     transition: transform 0.25s var(--ease), background 0.25s var(--ease);
   }
 
-  .gallery-item:hover .gallery-item__action-badge {
+  .portfolio-page .gallery-item:hover .gallery-item__action-badge {
     background: var(--color-charcoal);
     transform: translateY(-2px);
   }
 
-  .gallery-item__cta-link {
+  .portfolio-page .gallery-item__cta-link {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -480,12 +481,36 @@ const testimonials = [
     transition: color 0.25s var(--ease), transform 0.25s var(--ease);
   }
 
-  .gallery-item:hover .gallery-item__cta-link {
+  .portfolio-page .gallery-item:hover .gallery-item__cta-link {
     color: var(--color-charcoal);
     transform: translateX(4px);
   }
 
-  .gallery-item__actions {
+  .portfolio-page .gallery-item__stream-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+  }
+
+  .portfolio-page .stream-mini-link {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-peach-deep);
+    background: var(--color-soft);
+    border: 1px solid var(--color-line);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+
+  .portfolio-page .stream-mini-link:hover {
+    background: var(--color-charcoal);
+    color: #fff;
+    border-color: var(--color-charcoal);
+  }
+
+  .portfolio-page .gallery-item__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -494,7 +519,7 @@ const testimonials = [
     padding-top: 0.4rem;
   }
 
-  .gallery-item__dl-btn {
+  .portfolio-page .gallery-item__dl-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -513,14 +538,14 @@ const testimonials = [
     transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease), color 0.25s var(--ease);
   }
 
-  .gallery-item__dl-btn:hover {
+  .portfolio-page .gallery-item__dl-btn:hover {
     background: var(--color-peach-deep);
     border-color: var(--color-peach-deep);
     color: #ffffff;
     transform: translateY(-2px);
   }
 
-  .gallery-item__read-link {
+  .portfolio-page .gallery-item__read-link {
     font-family: var(--font-sans);
     font-size: 0.8rem;
     font-weight: 600;
@@ -534,30 +559,30 @@ const testimonials = [
     transition: color 0.25s var(--ease), transform 0.25s var(--ease);
   }
 
-  .gallery-item__read-link:hover {
+  .portfolio-page .gallery-item__read-link:hover {
     color: var(--color-charcoal);
     transform: translateX(3px);
   }
 
-  .testimonials {
+  .portfolio-page .testimonials {
     margin-top: 5rem;
     background: var(--color-ivory);
     border: 1px solid var(--color-line);
     padding: 3.5rem 2rem;
   }
 
-  .testimonials__intro h2 {
+  .portfolio-page .testimonials__intro h2 {
     font-size: clamp(1.8rem, 3vw, 2.4rem);
     margin: 0.4rem 0 2.25rem;
     color: var(--color-charcoal);
   }
 
-  .testimonials__grid {
+  .portfolio-page .testimonials__grid {
     display: grid;
     gap: 1.75rem;
   }
 
-  .testimonial-card {
+  .portfolio-page .testimonial-card {
     background: var(--color-white);
     border: 1px solid var(--color-line);
     padding: 2rem;
@@ -566,7 +591,7 @@ const testimonials = [
     margin: 0;
   }
 
-  .testimonial-card p {
+  .portfolio-page .testimonial-card p {
     font-family: var(--font-serif);
     font-size: 1.15rem;
     line-height: 1.75;
@@ -574,7 +599,7 @@ const testimonials = [
     font-style: italic;
   }
 
-  .testimonial-card cite {
+  .portfolio-page .testimonial-card cite {
     font-family: var(--font-sans);
     font-size: 0.78rem;
     letter-spacing: 0.12em;
@@ -584,7 +609,7 @@ const testimonials = [
     font-weight: 500;
   }
 
-  .gallery__cta {
+  .portfolio-page .gallery__cta {
     margin-top: 4.5rem;
     background: var(--color-soft);
     border: 1px solid var(--color-line);
@@ -596,72 +621,269 @@ const testimonials = [
     gap: 1.5rem;
   }
 
-  .gallery__cta h3 {
+  .portfolio-page .gallery__cta h3 {
     font-size: 1.65rem;
     color: var(--color-charcoal);
     margin-bottom: 0.35rem;
   }
 
-  .gallery__cta p {
+  .portfolio-page .gallery__cta p {
     font-family: var(--font-serif);
     color: var(--color-muted);
     font-size: 1.05rem;
   }
 
   @media (min-width: 720px) {
-    .gallery__grid {
+    .portfolio-page .gallery__grid {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .testimonials__grid {
+    .portfolio-page .testimonials__grid {
       grid-template-columns: 1fr 1fr;
     }
   }
 
   @media (min-width: 1040px) {
-    .gallery__grid {
+    .portfolio-page .gallery__grid {
       grid-template-columns: repeat(3, 1fr);
     }
   }
 </style>
 
-<script>
-  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const galleryItems = document.querySelectorAll<HTMLElement>('.gallery-item');
+<script is:inline>
+  (() => {
+    const filterBar = document.querySelector('.filter-bar');
+    const gridEl = document.querySelector('.gallery__grid');
 
-  if (document.documentElement.classList.contains('regina-event-past')) {
-    const heroTitle = document.querySelector('.page-hero h1');
-    const heroSub = document.querySelector('.page-hero__content p:not(.page-hero__script)');
-    if (heroTitle) heroTitle.textContent = 'Past gatherings, held with care';
-    if (heroSub) {
-      heroSub.textContent = 'A selection of atmospheres, details, and stories — shared with respect for the families we serve.';
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
-    const upcomingCard = document.querySelector<HTMLElement>('.gallery-item--upcoming');
-    if (upcomingCard) {
-      upcomingCard.setAttribute('data-categories', 'Gatherings');
-      upcomingCard.setAttribute('data-category', 'Gatherings');
-    }
-  }
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const selected = btn.dataset.filter;
-      filterBtns.forEach((b) => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-selected', 'false');
+    function bindFilters(activeSelection = 'All') {
+      const filterBtns = document.querySelectorAll('[data-filter]');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+
+      filterBtns.forEach((btn) => {
+        const isAct = btn.getAttribute('data-filter') === activeSelection;
+        btn.classList.toggle('is-active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+
+          document.querySelectorAll('.gallery-item').forEach((item) => {
+            const cats = (item.getAttribute('data-categories') || item.getAttribute('data-category') || '').split(',');
+            if (selected === 'All' || (selected && cats.includes(selected))) {
+              item.classList.remove('is-hidden');
+            } else {
+              item.classList.add('is-hidden');
+            }
+          });
+        });
       });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-selected', 'true');
 
       galleryItems.forEach((item) => {
-        const cats = (item.dataset.categories || item.dataset.category || '').split(',');
-        if (selected === 'All' || (selected && cats.includes(selected))) {
+        const cats = (item.getAttribute('data-categories') || item.getAttribute('data-category') || '').split(',');
+        if (activeSelection === 'All' || cats.includes(activeSelection)) {
           item.classList.remove('is-hidden');
         } else {
           item.classList.add('is-hidden');
         }
       });
-    });
-  });
+    }
+
+    if (document.documentElement.classList.contains('regina-event-past')) {
+      const heroTitle = document.querySelector('.page-hero h1');
+      const heroSub = document.querySelector('.page-hero__content p:not(.page-hero__script)');
+      if (heroTitle) heroTitle.textContent = 'Past gatherings, held with care';
+      if (heroSub) {
+        heroSub.textContent =
+          'A selection of atmospheres, details, and stories — shared with respect for the families we serve.';
+      }
+      const upcomingCard = document.querySelector('.gallery-item--upcoming');
+      if (upcomingCard) {
+        upcomingCard.setAttribute('data-categories', 'Gatherings');
+        upcomingCard.setAttribute('data-category', 'Gatherings');
+      }
+    }
+
+    bindFilters('All');
+
+    // Hydrate dynamically from Cloudflare D1 Portfolio CRUD API
+    async function syncLivePortfolio() {
+      if (!gridEl || !filterBar) return;
+      try {
+        const res = await fetch('/api/portfolio?portfolio=1', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data.items)) return;
+
+        const items = data.items;
+        const hasUpcoming = items.some((i) => i.effectively_upcoming);
+
+        // Update Hero copy based on whether any upcoming item is active
+        const heroTitle = document.querySelector('.page-hero h1');
+        const heroSub = document.querySelector('.page-hero__content p:not(.page-hero__script)');
+        if (heroTitle) {
+          heroTitle.textContent = hasUpcoming
+            ? 'Upcoming & past gatherings, held with care'
+            : 'Past gatherings, held with care';
+        }
+        if (heroSub) {
+          heroSub.textContent = hasUpcoming
+            ? 'Upcoming memorials with live broadcast access, alongside past atmospheres, details, and stories — shared with respect for the families we serve.'
+            : 'A selection of atmospheres, details, and stories — shared with respect for the families we serve.';
+        }
+
+        // Rebuild Filter Bar from active items
+        const activeBtn = filterBar.querySelector('.filter-btn.is-active');
+        let currentFilter = activeBtn ? activeBtn.getAttribute('data-filter') || 'All' : 'All';
+        if (currentFilter === 'Upcoming' && !hasUpcoming) currentFilter = 'All';
+
+        const baseCats = ['All'];
+        if (hasUpcoming) baseCats.push('Upcoming');
+        ['Gatherings', 'Décor & Floral', 'Brochures & Print', 'Literary'].forEach((cat) => {
+          if (items.some((i) => i.category === cat) || ['Gatherings', 'Décor & Floral', 'Brochures & Print'].includes(cat)) {
+            baseCats.push(cat);
+          }
+        });
+
+        filterBar.innerHTML = baseCats
+          .map(
+            (cat) => `
+            <button
+              type="button"
+              class="filter-btn ${cat === currentFilter ? 'is-active' : ''}"
+              data-filter="${escapeHtml(cat)}"
+              role="tab"
+              aria-selected="${cat === currentFilter ? 'true' : 'false'}"
+            >
+              ${escapeHtml(cat)}
+            </button>
+          `
+          )
+          .join('');
+
+        // Render Live Cards
+        gridEl.innerHTML = items
+          .map((item) => {
+            const isUpcoming = Boolean(item.effectively_upcoming);
+            const cats = isUpcoming ? ['Upcoming', item.category || 'Gatherings'] : [item.category || 'Gatherings'];
+            const href = item.detail_url || (item.download_url ? '' : `/portfolio/view?id=${encodeURIComponent(item.id)}`);
+            const isLink = Boolean(href);
+            const cover = item.secondary_image || item.cover_image || '/images/og-preview.png';
+            const tag = item.tag || item.event_date_label || item.category || 'Memorial';
+            const badgeText = isUpcoming
+              ? item.livestream_url
+                ? 'Upcoming · Live Stream'
+                : 'Upcoming'
+              : item.id === 'nicholas-nii-adamma'
+              ? 'Memorial Doc'
+              : 'View Gallery';
+
+            const innerHtml = `
+              <div class="gallery-item__image-wrap">
+                <img src="${escapeHtml(cover)}" alt="${escapeHtml(item.title)}" width="800" height="600" loading="lazy" />
+                <span class="gallery-item__tag">${escapeHtml(tag)}</span>
+                ${
+                  isLink
+                    ? `
+                    <span class="gallery-item__action-badge ${
+                      isUpcoming ? 'gallery-item__action-badge--live gallery-item__action-badge--live-cms' : ''
+                    }">
+                      ${isUpcoming ? '<span class="live-pulse-dot" aria-hidden="true"></span>' : ''}
+                      <span>${escapeHtml(badgeText)}</span>
+                      <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+                      </svg>
+                    </span>
+                  `
+                    : item.download_url
+                    ? `<span class="gallery-item__action-badge"><span>Keepsake PDF</span></span>`
+                    : ''
+                }
+              </div>
+              <div class="gallery-item__body">
+                <h2>${escapeHtml(item.title)}</h2>
+                <p>${escapeHtml(item.summary)}</p>
+                ${
+                  item.livestream_url || item.social_url
+                    ? `
+                    <div class="gallery-item__stream-pills">
+                      ${item.livestream_url ? `<span class="stream-mini-link">📺 ${escapeHtml(item.livestream_label || (isUpcoming ? 'Live Stream Available' : 'Watch Replay'))}</span>` : ''}
+                      ${item.social_url ? `<span class="stream-mini-link">📱 ${escapeHtml(item.social_label || 'Social Highlight')}</span>` : ''}
+                    </div>
+                  `
+                    : ''
+                }
+                ${
+                  isLink
+                    ? `<span class="gallery-item__cta-link">${
+                        isUpcoming ? 'View Arrangements &amp; Live Stream Info' : 'Open Memorial Gallery &amp; Retrospective'
+                      } &rarr;</span>`
+                    : ''
+                }
+                ${
+                  item.download_url
+                    ? `
+                    <div class="gallery-item__actions">
+                      <a
+                        href="${escapeHtml(item.download_url)}"
+                        download
+                        class="gallery-item__dl-btn"
+                        data-track-download="true"
+                        data-download-name="${escapeHtml(item.title)} (PDF)"
+                        data-download-format="PDF"
+                      >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                          <polyline points="7 10 12 15 17 10"></polyline>
+                          <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>${escapeHtml(item.download_label || 'Download Brochure (PDF)')}</span>
+                      </a>
+                      ${
+                        item.read_more_url
+                          ? `<a href="${escapeHtml(item.read_more_url)}" class="gallery-item__read-link">Read Excerpts &rarr;</a>`
+                          : ''
+                      }
+                    </div>
+                  `
+                    : ''
+                }
+              </div>
+            `;
+
+            if (isLink) {
+              return `<a href="${escapeHtml(href)}" class="gallery-item gallery-item--link ${
+                isUpcoming ? 'gallery-item--upcoming gallery-item--live-cms' : ''
+              }" data-category="${escapeHtml(cats[0])}" data-categories="${escapeHtml(cats.join(','))}">${innerHtml}</a>`;
+            }
+            return `<article class="gallery-item ${
+              isUpcoming ? 'gallery-item--upcoming gallery-item--live-cms' : ''
+            }" data-category="${escapeHtml(cats[0])}" data-categories="${escapeHtml(cats.join(','))}">${innerHtml}</article>`;
+          })
+          .join('');
+
+        bindFilters(currentFilter);
+      } catch (err) {
+        // Keep static cards cleanly
+      }
+    }
+
+    syncLivePortfolio();
+  })();
 </script>
 

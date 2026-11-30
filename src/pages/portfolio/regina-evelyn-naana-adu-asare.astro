@@ -1422,4 +1422,76 @@ const whatsappStreamMsg = encodeURIComponent(
     if (e.key === 'ArrowLeft') updateLightbox(currentIndex - 1);
     if (e.key === 'ArrowRight') updateLightbox(currentIndex + 1);
   });
+
+  // Sync live updates (extra photos uploaded in Admin, updated live stream or social links)
+  (async () => {
+    try {
+      const res = await fetch('/api/portfolio?id=regina-evelyn-naana-adu-asare', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const item = data.item;
+      if (!item) return;
+
+      // 1. Update live stream URL & social link if customized in Admin
+      const actionsWrap = document.querySelector('#livestream .livestream-card__actions');
+      if (actionsWrap) {
+        const ytBtn = actionsWrap.querySelector<HTMLAnchorElement>('a[href*="youtube"]');
+        if (ytBtn && item.livestream_url) {
+          ytBtn.href = item.livestream_url;
+        }
+        if (item.social_url && !actionsWrap.querySelector('.cms-social-btn')) {
+          const socialLink = document.createElement('a');
+          socialLink.href = item.social_url;
+          socialLink.target = '_blank';
+          socialLink.rel = 'noopener noreferrer';
+          socialLink.className = 'btn btn--outline btn--full cms-social-btn';
+          socialLink.textContent = item.social_label || 'View Social Updates';
+          actionsWrap.appendChild(socialLink);
+        }
+      }
+
+      // 2. Append any newly uploaded extra gallery photos to the grid & lightbox
+      const gridEl = document.getElementById('galleryGrid');
+      if (gridEl && Array.isArray(item.gallery)) {
+        const existingSrcs = new Set(galleryData.map((g) => g.src));
+        item.gallery.forEach((g: any) => {
+          if (!g.src || existingSrcs.has(g.src)) return;
+          existingSrcs.add(g.src);
+          const idx = galleryData.length;
+          galleryData.push({
+            title: g.caption || 'Memorial Moment',
+            tag: g.tag || 'Gallery',
+            src: g.src,
+            description: g.caption || item.title,
+            notes: 'Added via Quills & Ink Hub Editorial Desk.',
+          });
+
+          const fig = document.createElement('figure');
+          fig.className = 'poster-card';
+          fig.setAttribute('data-index', String(idx));
+          fig.innerHTML = `
+            <div class="poster-card__image-container">
+              <img src="${g.src.replace(/"/g, '&quot;')}" alt="${(g.caption || '').replace(/"/g, '&quot;')}" loading="lazy" />
+              <span class="poster-card__tag">${(g.tag || 'Gallery').replace(/</g, '&lt;')}</span>
+              <button type="button" class="poster-card__zoom-btn" aria-label="Enlarge photo" data-zoom-idx="${idx}">+</button>
+            </div>
+            <figcaption class="poster-card__caption">
+              <div class="poster-card__header-line">
+                <span class="poster-card__num">${idx + 1 < 10 ? `0${idx + 1}` : idx + 1}</span>
+                <h3 class="poster-card__title">${(g.caption || 'Memorial Moment').replace(/</g, '&lt;')}</h3>
+              </div>
+            </figcaption>
+          `;
+          fig.querySelector('.poster-card__image-container')?.addEventListener('click', () => openLightbox(idx));
+          fig.querySelector('.poster-card__zoom-btn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openLightbox(idx);
+          });
+          gridEl.appendChild(fig);
+        });
+      }
+    } catch {
+      // Ignore offline/static preview
+    }
+  })();
 </script>
