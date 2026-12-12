@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import { isReginaEventPast } from '../../data/upcomingEvent';
+import { REGINA_LIVESTREAM_URL, isReginaEventPast } from '../../data/upcomingEvent';
 
 const isPastAtBuild = isReginaEventPast();
 
@@ -180,7 +180,7 @@ const whatsappStreamMsg = encodeURIComponent(
 
         <div class="livestream-card__actions">
           <a
-            href="https://youtube.com/@quillsninkhub?si=31S-2wMesX_K7Okd"
+            href={REGINA_LIVESTREAM_URL}
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn--peach btn--full"
@@ -190,14 +190,6 @@ const whatsappStreamMsg = encodeURIComponent(
             </svg>
             <span class="regina-upcoming-only">Watch Live Stream on YouTube</span>
             <span class="regina-past-only regina-past-only--inline-text">View Broadcast on YouTube</span>
-          </a>
-          <a
-            href={`https://wa.me/233539955615?text=${whatsappStreamMsg}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--outline btn--full regina-upcoming-only"
-          >
-            Request Direct Link on WhatsApp
           </a>
           <p class="stream-note regina-upcoming-only">Subscribe to @quillsninkhub on YouTube for instant live notifications.</p>
         </div>
@@ -293,7 +285,7 @@ const whatsappStreamMsg = encodeURIComponent(
             <div class="sidebar-cta">
               <p>Joining online from abroad or need directions to the venue?</p>
               <a
-                href="https://youtube.com/@quillsninkhub?si=31S-2wMesX_K7Okd"
+                href={REGINA_LIVESTREAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn--peach btn--full"
@@ -1435,9 +1427,11 @@ const whatsappStreamMsg = encodeURIComponent(
       // 1. Update live stream URL & social link if customized in Admin
       const actionsWrap = document.querySelector('#livestream .livestream-card__actions');
       if (actionsWrap) {
-        const ytBtn = actionsWrap.querySelector<HTMLAnchorElement>('a[href*="youtube"]');
-        if (ytBtn && item.livestream_url) {
-          ytBtn.href = item.livestream_url;
+        const ytBtns = document.querySelectorAll<HTMLAnchorElement>('#livestream .livestream-card__actions a[href*="youtube"], .sidebar-cta a[href*="youtube"]');
+        if (item.livestream_url) {
+          ytBtns.forEach((btn) => {
+            btn.href = item.livestream_url;
+          });
         }
         if (item.social_url && !actionsWrap.querySelector('.cms-social-btn')) {
           const socialLink = document.createElement('a');

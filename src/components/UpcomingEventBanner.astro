@@ -1,11 +1,7 @@
 ---
-import { isReginaEventPast } from '../data/upcomingEvent';
+import { REGINA_LIVESTREAM_URL, isReginaEventPast } from '../data/upcomingEvent';
 
 const isUpcomingActive = !isReginaEventPast();
-
-const whatsappStreamMsg = encodeURIComponent(
-  "Hello Quills and Ink Hub, please share the direct live stream link for Mrs. Regina Evelyn Naana Adu-Asare's memorial service on Dec 12-13, 2026."
-);
 ---
 
 <section
@@ -115,7 +111,7 @@ const whatsappStreamMsg = encodeURIComponent(
 
               <div class="upcoming-actions">
                 <a
-                  href="https://youtube.com/@quillsninkhub?si=31S-2wMesX_K7Okd"
+                  href={REGINA_LIVESTREAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn--peach"
@@ -127,14 +123,6 @@ const whatsappStreamMsg = encodeURIComponent(
                 </a>
                 <a href="/portfolio/regina-evelyn-naana-adu-asare" class="btn btn--ink">
                   Event Details &amp; Posters
-                </a>
-                <a
-                  href={`https://wa.me/233539955615?text=${whatsappStreamMsg}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn--outline"
-                >
-                  WhatsApp for Stream Link
                 </a>
               </div>
             </div>

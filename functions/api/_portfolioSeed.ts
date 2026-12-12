@@ -53,7 +53,7 @@ export const INITIAL_PORTFOLIO_ITEMS: PortfolioRecord[] = [
     is_upcoming: 1,
     show_on_home: 1,
     show_in_portfolio: 1,
-    livestream_url: 'https://youtube.com/@quillsninkhub?si=31S-2wMesX_K7Okd',
+    livestream_url: 'https://www.youtube.com/live/RudxRQam15s?si=E9kmWxC7eAX_b4nb',
     livestream_label: 'Join Live Stream (YouTube)',
     social_url: 'https://www.instagram.com/quillsninkhub',
     social_label: 'View Social Updates',
@@ -337,6 +337,18 @@ export async function ensurePortfolioTables(db: any): Promise<void> {
     );
 
     await db.batch(inserts);
+  } else {
+    // Upgrade previously seeded Regina row if it still points to the generic channel URL
+    await db
+      .prepare(
+        `UPDATE portfolio_items
+         SET livestream_url = ?, updated_at = CURRENT_TIMESTAMP
+         WHERE id = 'regina-evelyn-naana-adu-asare'
+           AND (livestream_url IS NULL OR livestream_url = '' OR livestream_url = 'https://youtube.com/@quillsninkhub?si=31S-2wMesX_K7Okd')`
+      )
+      .bind('https://www.youtube.com/live/RudxRQam15s?si=E9kmWxC7eAX_b4nb')
+      .run()
+      .catch(() => null);
   }
 }
 
