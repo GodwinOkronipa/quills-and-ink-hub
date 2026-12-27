@@ -25,7 +25,107 @@ const galleryImages = [
     description:
       'The formal invitation card detailing the Laying-in-State, Burial Service, Final Funeral Rites on Saturday 12th December, 2026, and the Thanksgiving Service on Sunday 13th December, 2026.',
     notes:
-      'All friends and sympathizers are cordially invited in person or via our dedicated worldwide live stream broadcast.',
+      'All friends and sympathizers were warmly welcomed in person and via our dedicated worldwide live stream broadcast.',
+  },
+  {
+    id: 'laying-in-state-farewell',
+    title: 'Laying-in-State Viewing & Family Farewell',
+    tag: 'Laying-in-State',
+    src: '/images/portfolio/regina-evelyn-naana-adu-asare/03-laying-in-state-farewell.jpg',
+    description:
+      'Family members gathered beside the open casket draped in white lace beneath a floral white canopy and traditional Kente backdrop, sharing a tender moment of farewell.',
+    notes:
+      'Held during the early morning laying-in-state at her residence, V138 Honey Crisp Street, Amrahia-Otinibi.',
+  },
+  {
+    id: 'elders-mourners-reflection',
+    title: 'Elders & Mourners in Quiet Reflection',
+    tag: 'Memorial Gathering',
+    src: '/images/portfolio/regina-evelyn-naana-adu-asare/04-elders-mourners-reflection.jpg',
+    description:
+      'Seated family members and elders dressed in traditional mourning attire—striped northern smock, black-and-orange mourning cloth, and classic black—listening attentively during the burial service.',
+    notes:
+      'A dignified gathering uniting extended families, elders, and friends in solemn solidarity.',
+  },
+  {
+    id: 'memorial-tribute-display',
+    title: 'Memorial Tribute Display & Red-Black Canopy',
+    tag: 'Venue & Staging',
+    src: '/images/portfolio/regina-evelyn-naana-adu-asare/05-memorial-tribute-display.jpg',
+    description:
+      'Standing mourners gathered beneath the red-and-black draped canopies facing a circular tribute portrait display of Mrs. Regina Evelyn Naana Adu-Asare surrounded by red and black floral accents.',
+    notes:
+      'Full canopy draping, turf staging, and commemorative floral presentation at Amrahia-Otinibi.',
+  },
+  {
+    id: 'biography-brochure-reading',
+    title: 'Reading the Commemorative Biography Brochure',
+    tag: 'Brochure & Print',
+    src: '/images/portfolio/regina-evelyn-naana-adu-asare/06-biography-brochure-reading.jpg',
+    description:
+      'A mourner seated in black attire reading the printed keepsake funeral brochure opened to the biography spread featuring cherished archival photographs of Mrs. Regina Evelyn Naana Adu-Asare.',
+    notes:
+      'Carefully typeset memorial literature preserving her story, marriage, faith, and family legacy for generations.',
+  },
+  {
+    id: 'framed-portrait-wreaths',
+    title: 'Framed Memorial Portrait & Floral Wreaths',
+    tag: 'Portrait & Floral',
+    src: '/images/portfolio/regina-evelyn-naana-adu-asare/07-framed-portrait-wreaths.jpg',
+    description:
+      'The framed commemorative portrait of Mrs. Regina Evelyn Naana Adu-Asare placed before the Kente-draped casket, flanked by fresh white chrysanthemums and family floral wreaths.',
+    notes:
+      'Fresh floral tributes arranged with red ribbons and white blooms honoring her graceful life.',
+  },
+  {
+    id: 'pallbearers-kente-casket',
+    title: 'Pallbearers Carrying the Kente-Draped Casket',
+    tag: 'Procession',
+    src: '/images/portfolio/regina-evelyn-naana-adu-asare/08-pallbearers-kente-casket.jpg',
+    description:
+      'Pallbearers in black carefully carrying the polished wooden casket draped in vibrant blue, gold, and red Kente cloth out from beneath the draped white canopy.',
+    notes:
+      'Ceremonial departure following the burial service, documented for family archives and diaspora relatives.',
+  },
+  {
+    id: 'final-farewell-hearse',
+    title: 'Final Goodbyes at the Hearse',
+    tag: 'Final Farewell',
+    src: '/images/portfolio/regina-evelyn-naana-adu-asare/09-final-farewell-hearse.jpg',
+    description:
+      'A solemn monochrome moment as mourning women in black gather beside the rear of the black hearse to bid a final, heartfelt farewell before departure.',
+    notes:
+      'Capturing the deep love, grief, and close bonds shared with Adwoa Amissah.',
+  },
+  {
+    id: 'procession-motorcade-escort',
+    title: 'Funeral Procession & Motorcade Escort',
+    tag: 'Cortege',
+    src: '/images/portfolio/regina-evelyn-naana-adu-asare/10-procession-motorcade-escort.jpg',
+    description:
+      'The black Transitions hearse traveling along the road accompanied by a white motorcycle outrider leading the dignified funeral procession toward the cemetery.',
+    notes:
+      'Coordinated cortege escort ensuring a smooth, orderly passage from Amrahia-Otinibi.',
+  },
+  {
+    id: 'cemetery-arrival-transfer',
+    title: 'Arrival at the Cemetery & Committal Transfer',
+    tag: 'Committal',
+    src: '/images/portfolio/regina-evelyn-naana-adu-asare/11-cemetery-arrival-transfer.jpg',
+    description:
+      'Pallbearers and attendants transferring the Kente-draped casket from the rear of the hearse upon arrival at the cemetery grounds for the final committal rites.',
+    notes:
+      'Captured in timeless black and white amidst the solemn quiet of the burial grounds.',
+  },
+  {
+    id: 'graveside-wreath-laying',
+    title: 'Laying of Floral Wreaths at the Graveside',
+    tag: 'Graveside Rites',
+    src: '/images/portfolio/regina-evelyn-naana-adu-asare/12-graveside-wreath-laying.jpg',
+    description:
+      'Family elders and mourners standing beneath the shaded trees at the graveside, gently presenting white and red floral wreaths in final tribute.',
+    notes:
+      'A peaceful conclusion to the burial rites honoring Mrs. Regina Evelyn Naana Adu-Asare (1959–2026).',
   },
 ];
 
@@ -307,14 +407,21 @@ const whatsappStreamMsg = encodeURIComponent(
       </div>
     </section>
 
-    <!-- Official Posters Gallery -->
+    <!-- Service Gallery & Official Posters -->
     <section class="case-gallery" id="poster-gallery">
       <div class="container">
         <div class="case-gallery__header">
-          <p class="eyebrow">Official Announcements</p>
-          <h2>Obituary Notice &amp; Formal Funeral Invitation</h2>
+          <p class="eyebrow">
+            <span class="regina-upcoming-only">Official Announcements</span>
+            <span class="regina-past-only regina-past-only--inline-text">Memorial Archive &amp; Gallery</span>
+          </p>
+          <h2>
+            <span class="regina-upcoming-only">Obituary Notice &amp; Formal Funeral Invitation</span>
+            <span class="regina-past-only regina-past-only--inline-text">Funeral Service Gallery &amp; Official Notices</span>
+          </h2>
           <p class="gallery-sub">
-            Tap either official notice below to view in full high resolution and share with family members and friends.
+            <span class="regina-upcoming-only">Tap either official notice below to view in full high resolution and share with family members and friends.</span>
+            <span class="regina-past-only regina-past-only--inline-text">Official announcements and cherished photographs from the laying-in-state, burial service, procession, and graveside committal rites of Mrs. Regina Evelyn Naana Adu-Asare. Tap any image to view in high resolution.</span>
           </p>
         </div>
 
@@ -326,7 +433,7 @@ const whatsappStreamMsg = encodeURIComponent(
                   <img
                     src={img.src}
                     alt={img.description}
-                    loading="eager"
+                    loading={idx < 2 ? 'eager' : 'lazy'}
                     width="1200"
                     height="900"
                   />
@@ -334,7 +441,7 @@ const whatsappStreamMsg = encodeURIComponent(
                   <button
                     type="button"
                     class="poster-card__zoom-btn"
-                    aria-label={`Enlarge notice: ${img.title}`}
+                    aria-label={`Enlarge image: ${img.title}`}
                     data-zoom-idx={idx}
                   >
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -348,13 +455,13 @@ const whatsappStreamMsg = encodeURIComponent(
 
                 <figcaption class="poster-card__caption">
                   <div class="poster-card__header-line">
-                    <span class="poster-card__num">0{idx + 1}</span>
+                    <span class="poster-card__num">{idx + 1 < 10 ? `0${idx + 1}` : idx + 1}</span>
                     <h3 class="poster-card__title">{img.title}</h3>
                   </div>
                   <p class="poster-card__desc">{img.description}</p>
                   <div class="poster-card__actions">
                     <a href={img.src} download class="btn-poster-dl">
-                      Download Notice Image
+                      {idx < 2 ? 'Download Notice Image' : 'Download Photograph'}
                     </a>
                   </div>
                 </figcaption>
@@ -392,7 +499,7 @@ const whatsappStreamMsg = encodeURIComponent(
             <h3 id="lightboxTitle" class="lightbox__title"></h3>
             <p id="lightboxDesc" class="lightbox__desc"></p>
             <div class="lightbox__notes-wrap">
-              <span class="placeholder-badge">Event Details</span>
+              <span class="placeholder-badge">Service Notes</span>
               <p id="lightboxNotes" class="lightbox__notes"></p>
             </div>
           </div>
@@ -1337,6 +1444,96 @@ const whatsappStreamMsg = encodeURIComponent(
         'Formal Funeral Invitation welcoming family, friends, and sympathizers in person and via worldwide live stream broadcast.',
       notes:
         'Live stream broadcast available for family and friends across Ghana, the UK, Germany, the US, and Canada.',
+    },
+    {
+      title: 'Laying-in-State Viewing & Family Farewell',
+      tag: 'Laying-in-State',
+      src: '/images/portfolio/regina-evelyn-naana-adu-asare/03-laying-in-state-farewell.jpg',
+      description:
+        'Family members gathered beside the open casket draped in white lace beneath a floral white canopy and traditional Kente backdrop, sharing a tender moment of farewell.',
+      notes:
+        'Held during the early morning laying-in-state at her residence, V138 Honey Crisp Street, Amrahia-Otinibi.',
+    },
+    {
+      title: 'Elders & Mourners in Quiet Reflection',
+      tag: 'Memorial Gathering',
+      src: '/images/portfolio/regina-evelyn-naana-adu-asare/04-elders-mourners-reflection.jpg',
+      description:
+        'Seated family members and elders dressed in traditional mourning attire—striped northern smock, black-and-orange mourning cloth, and classic black—listening attentively during the burial service.',
+      notes:
+        'A dignified gathering uniting extended families, elders, and friends in solemn solidarity.',
+    },
+    {
+      title: 'Memorial Tribute Display & Red-Black Canopy',
+      tag: 'Venue & Staging',
+      src: '/images/portfolio/regina-evelyn-naana-adu-asare/05-memorial-tribute-display.jpg',
+      description:
+        'Standing mourners gathered beneath the red-and-black draped canopies facing a circular tribute portrait display of Mrs. Regina Evelyn Naana Adu-Asare surrounded by red and black floral accents.',
+      notes:
+        'Full canopy draping, turf staging, and commemorative floral presentation at Amrahia-Otinibi.',
+    },
+    {
+      title: 'Reading the Commemorative Biography Brochure',
+      tag: 'Brochure & Print',
+      src: '/images/portfolio/regina-evelyn-naana-adu-asare/06-biography-brochure-reading.jpg',
+      description:
+        'A mourner seated in black attire reading the printed keepsake funeral brochure opened to the biography spread featuring cherished archival photographs of Mrs. Regina Evelyn Naana Adu-Asare.',
+      notes:
+        'Carefully typeset memorial literature preserving her story, marriage, faith, and family legacy for generations.',
+    },
+    {
+      title: 'Framed Memorial Portrait & Floral Wreaths',
+      tag: 'Portrait & Floral',
+      src: '/images/portfolio/regina-evelyn-naana-adu-asare/07-framed-portrait-wreaths.jpg',
+      description:
+        'The framed commemorative portrait of Mrs. Regina Evelyn Naana Adu-Asare placed before the Kente-draped casket, flanked by fresh white chrysanthemums and family floral wreaths.',
+      notes:
+        'Fresh floral tributes arranged with red ribbons and white blooms honoring her graceful life.',
+    },
+    {
+      title: 'Pallbearers Carrying the Kente-Draped Casket',
+      tag: 'Procession',
+      src: '/images/portfolio/regina-evelyn-naana-adu-asare/08-pallbearers-kente-casket.jpg',
+      description:
+        'Pallbearers in black carefully carrying the polished wooden casket draped in vibrant blue, gold, and red Kente cloth out from beneath the draped white canopy.',
+      notes:
+        'Ceremonial departure following the burial service, documented for family archives and diaspora relatives.',
+    },
+    {
+      title: 'Final Goodbyes at the Hearse',
+      tag: 'Final Farewell',
+      src: '/images/portfolio/regina-evelyn-naana-adu-asare/09-final-farewell-hearse.jpg',
+      description:
+        'A solemn monochrome moment as mourning women in black gather beside the rear of the black hearse to bid a final, heartfelt farewell before departure.',
+      notes:
+        'Capturing the deep love, grief, and close bonds shared with Adwoa Amissah.',
+    },
+    {
+      title: 'Funeral Procession & Motorcade Escort',
+      tag: 'Cortege',
+      src: '/images/portfolio/regina-evelyn-naana-adu-asare/10-procession-motorcade-escort.jpg',
+      description:
+        'The black Transitions hearse traveling along the road accompanied by a white motorcycle outrider leading the dignified funeral procession toward the cemetery.',
+      notes:
+        'Coordinated cortege escort ensuring a smooth, orderly passage from Amrahia-Otinibi.',
+    },
+    {
+      title: 'Arrival at the Cemetery & Committal Transfer',
+      tag: 'Committal',
+      src: '/images/portfolio/regina-evelyn-naana-adu-asare/11-cemetery-arrival-transfer.jpg',
+      description:
+        'Pallbearers and attendants transferring the Kente-draped casket from the rear of the hearse upon arrival at the cemetery grounds for the final committal rites.',
+      notes:
+        'Captured in timeless black and white amidst the solemn quiet of the burial grounds.',
+    },
+    {
+      title: 'Laying of Floral Wreaths at the Graveside',
+      tag: 'Graveside Rites',
+      src: '/images/portfolio/regina-evelyn-naana-adu-asare/12-graveside-wreath-laying.jpg',
+      description:
+        'Family elders and mourners standing beneath the shaded trees at the graveside, gently presenting white and red floral wreaths in final tribute.',
+      notes:
+        'A peaceful conclusion to the burial rites honoring Mrs. Regina Evelyn Naana Adu-Asare (1959–2026).',
     },
   ];
 
